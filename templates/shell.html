@@ -26,7 +26,7 @@
       {{end}}
     </nav>
     <footer>
-      {{if .Demo}}<p>Demo account</p>{{else if .Username}}<p>@{{.Username}}</p>{{else if not .View}}<p>By <a href="https://web.navan.dev/">Navan Chauhan</a></p>{{end}}
+      {{if .Demo}}<p>Demo account</p>{{else if .Username}}<p>@{{.Username}}</p>{{else if not .View}}<p>By <a href="https://web.navan.dev/">Navan</a></p>{{end}}
       <form action="{{.Action}}" method="post">
         <input type="hidden" name="return" value="{{.Return}}">
         <button name="op" value="theme" id="theme">{{if .Night}}Day mode{{else}}Night mode{{end}}</button>
