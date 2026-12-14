@@ -1,0 +1,72 @@
+/*
+ * The serif is set below; the sans is a humanist system stack (no download) for labels, dates and UI.
+ * Seravek on Apple, Calibri on Windows, Ubuntu/DejaVu on Linux, Roboto on Android.
+ */
+:root {
+  --serif: "EB Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --sans:
+    Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro,
+    sans-serif;
+}
+
+/* EB Garamond: a Garamond revival, the book face of the hand-press era.
+ * Self-hosted, trimmed to Latin with its old-style and small-cap features. */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url("/assets/fonts/EBGaramond-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: normal;
+  font-display: swap;
+  src: url("/assets/fonts/EBGaramond-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: bold;
+  font-display: swap;
+  src: url("/assets/fonts/EBGaramond-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: bold;
+  font-display: swap;
+  src: url("/assets/fonts/EBGaramond-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Abril Fatface";
+  src: url("/assets/fonts/abril.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f2e9;
+  --ink: #49443e;
+  --heading: #35312d;
+  --muted: #716961;
+  --rule: rgba(74, 60, 45, 0.24);
+  --accent: #1a5b74;
+  --rail: #164c62;
+  --ivory: #fffaf0;
+  --subtle: #c6dbe0;
+}
+
+:root[data-edition="night"] {
+  color-scheme: dark;
+  --paper: #161b1f;
+  --ink: #ded6c8;
+  --heading: #f2e9d8;
+  --muted: #b5afa5;
+  --rule: rgba(230, 222, 207, 0.24);
+  --accent: #97cbdc;
+  --rail: #103747;
+  --ivory: #f2e9d8;
+  --subtle: #b7cdd4;
+}

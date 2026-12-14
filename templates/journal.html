@@ -1,0 +1,163 @@
+{{template "opening" .}}
+{{if .Issue}}<p role="status">{{.Issue}}</p>{{end}}
+{{if .LocalOnly}}<p class="note">Local matching only. Needle can check its own records, but plays from other scrobblers may be counted twice.</p>{{end}}
+{{if eq .View "journal"}}
+  <h1>Listening journal</h1>
+  <p class="metadata">{{comma .Total}} scrobbles sent &middot; Last checked {{clock .Checked}} &middot; {{if .Paused}}Paused{{else if .Offline}}Offline{{else}}Checks about every {{.Frequency}}{{end}}</p>
+  <form method="post" action="{{.Action}}" class="controls">
+    <button name="op" value="sync" id="sync" {{if or .Paused .Offline}}disabled{{end}}>Sync now</button>
+    <button id="pause" name="op" {{if .Offline}}disabled{{end}} {{if .Paused}}value="resume">Resume syncing{{else}}value="pause">Pause syncing{{end}}</button>
+  </form>
+
+  {{if .Held}}<p><a href="/?view=review">{{.Held}} held for review</a>.</p>{{end}}
+  {{if not (or .Paused .Offline)}}
+    {{if .Demo}}
+      {{template "record" .Preview}}
+    {{else}}
+      <div id="playing" role="status" aria-atomic="true"></div>
+      <script src="/playing.js" defer></script>
+    {{end}}
+  {{end}}
+  <section id="entries">
+    <div class="index-head">
+      <h2>Recent scrobbles</h2>
+      <form role="search" action="{{.Base}}">
+        <input type="text" name="filter" value="{{.Filter}}" aria-label="Filter tracks, artists and albums" placeholder="Track, artist or album">
+        <button>Filter</button>
+        {{if .Filter}}<a href="{{.Base}}">Clear</a>{{end}}
+      </form>
+    </div>
+    {{if .Rows}}
+    <table class="log" aria-label="Recent scrobbles">
+      <thead><tr><th scope="col">Track</th><th scope="col">Artist</th><th scope="col">Album</th><th scope="col">Played</th></tr></thead>
+      <tbody>
+      {{range .Rows}}
+        <tr>
+          <td>{{.Title}}<span class="byline">{{.Artist}}{{if .Album}} &middot; <em>{{.Album}}</em>{{end}}</span></td>
+          <td>{{.Artist}}</td>
+          <td><em>{{if .Album}}{{.Album}}{{else}}—{{end}}</em></td>
+          <td><time>{{clock .Time}}</time></td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}
+      <p>{{if .Filter}}No tracks match your filter.{{else}}Your next scrobbles will appear here. To add earlier plays, <a href="{{.Base}}?view=review">review your history</a>.{{end}}</p>
+    {{end}}
+    {{if gt .Pages 1}}
+    <nav class="pages" aria-label="Journal pages">
+      {{if gt .Page 1}}<a href="{{.Base}}?page={{.Prev}}&filter={{.Filter}}">Previous</a>{{end}}
+      <span>Page {{.Page}} of {{.Pages}}</span>
+      {{if lt .Page .Pages}}<a href="{{.Base}}?page={{.Next}}&filter={{.Filter}}">Next</a>{{end}}
+    </nav>
+    {{end}}
+    <p class="note">Play times are estimates, shown in {{.Zone}}.</p>
+  </section>
+{{else if eq .View "connections"}}
+  <h1>Connections</h1>
+  <p>Needle reads your Apple Music history and sends new plays to Last.fm.</p>
+  <dl class="connections">
+    <div>
+      <dt>Apple Music</dt>
+      <dd>
+        <span>{{if eq .Issue "Reconnect Apple Music"}}Permission expired{{else if .Apple}}Connected{{else if .Dev}}Not connected{{else}}Unavailable{{end}}</span>
+        {{if .Dev}}
+        <form method="post" action="{{.Action}}" id="music" data-token="{{.Dev}}">
+          <input type="hidden" name="op" value="apple"><input type="hidden" name="token">
+          <button type="button" id="apple" disabled>{{if .Apple}}Reconnect{{else}}Connect{{end}}</button>
+        </form>
+        {{end}}
+      </dd>
+    </div>
+    <div>
+      <dt>Last.fm</dt>
+      <dd>
+        <span>{{if eq .Issue "Reconnect Last.fm"}}Permission expired{{else if .Username}}Connected as @{{.Username}}{{else}}Not connected{{end}}</span>
+        {{if or (not .Username) (eq .Issue "Reconnect Last.fm")}}
+        <form method="post" action="{{.Action}}">
+          <button name="op" value="last">{{if .Username}}Reconnect{{else}}Connect{{end}}</button>
+        </form>
+        {{end}}
+      </dd>
+    </div>
+  </dl>
+  {{if .Dev}}
+    <p id="music-status" role="status"></p>
+    <button type="button" id="music-cancel" hidden>Cancel connection</button>
+    <noscript>Enable JavaScript to connect with Apple Music.</noscript>
+    <script src="/music.js?v=3"></script>
+  {{end}}
+  {{if .Linked}}
+    {{if not .Demo}}
+    <h2>Now Playing on Last.fm</h2>
+    <p>Show new tracks on your Last.fm profile as Needle detects them. Skipped songs may appear briefly. Apple can report plays late, so Needle skips updates after long gaps and when several tracks arrive together.</p>
+    <form action="/action" method="post" class="controls">
+      {{if .PublishNowPlaying}}
+      <span class="metadata">Sharing is on</span><button name="op" value="disable-playing">Stop sharing</button>
+      {{else}}
+      <span class="metadata">Sharing is off</span><button name="op" value="enable-playing">Share Now Playing</button>
+      {{end}}
+    </form>
+    {{end}}
+    <h2>Listening history</h2>
+    <p>Use the same Apple Music account on each device and turn on <em>Use Listening History</em>. If a play is missing, <a href="{{.Base}}?view=review">review your recent tracks</a>.</p>
+  {{end}}
+  {{if not .Demo}}
+  <details>
+    <summary>Disconnect services</summary>
+    <form action="/action" method="post">
+      <label><input type="checkbox" required name="confirm" value="yes"> Clear Needle’s music data and credentials. Last.fm plays will remain.</label>
+      <p><button name="op" value="disconnect">Disconnect</button></p>
+    </form>
+  </details>
+  {{end}}
+{{else}}
+  <h1>Review history</h1>
+  {{if .Held}}<p>Needle held {{.Held}} plays. Compare history, then select only the tracks you listened to for at least half their length or four minutes, whichever came first.</p>{{end}}
+  {{if .LocalOnly}}<p>Compare Apple Music with Needle’s records. Check your Last.fm profile before adding a play.</p>{{else}}<p>Compare the tracks available from Apple Music with your last 14 days on Last.fm. Select only the missing plays you recognize.</p>{{end}}
+  <form class="controls" method="post" action="{{.Action}}">
+    <button id="scan" name="op" value="scan" {{if or .Offline .Paused}}disabled{{end}}>{{if .Scanned}}Compare again{{else}}Compare history{{end}}</button>
+    {{if .Paused}}Resume syncing first.{{end}}
+  </form>
+  {{if .Scanned}}
+    {{if .Review}}
+    <h2>Recent plays</h2>
+    <p class="note">Suggested times are estimates. Enter missing times in {{.Zone}}.</p>
+    <form method="post" action="{{.Action}}">
+      <table class="review" aria-label="Compared plays">
+        <thead><tr><th scope="col">Track and artist</th><th scope="col">Match</th><th scope="col">Played</th></tr></thead>
+        <tbody>
+        {{range .Review}}
+          <tr>
+            <td><label><input type="checkbox" name="play" value="{{.Key}}" {{if not (canAdd .)}}disabled{{end}}>
+            <span>{{.Title}}<em>{{.Artist}}</em></span></label></td>
+            <td>{{if and $.LocalOnly (eq .Status "Missing")}}No local match{{else}}{{.Status}}{{end}}{{if and .Dismissed (not .Done)}}<br><em>Dismissed</em>{{else if and .Decision (not .Done) (ne .Decision .Status) (ne .Decision "Estimated play")}}<br><em>{{.Decision}}</em>{{end}}</td>
+            <td>{{if eq .Status "Time needed"}}<input aria-label="Time for {{.Title}}" type="datetime-local" name="time-{{.Key}}">{{else}}{{stamp .Time}}{{end}}</td>
+          </tr>
+        {{end}}
+        </tbody>
+      </table>
+      {{if .LocalOnly}}<p><label><input type="checkbox" name="local-check" value="yes" required> I checked that these plays are missing from Last.fm.</label></p>{{end}}
+      <div class="controls"><button id="import" name="op" value="import">Add selected</button>{{if .Held}}<button name="op" value="dismiss" formnovalidate>Dismiss selected held plays</button>{{end}}<span class="metadata">Add up to 50 plays at a time</span></div>
+    </form>
+    {{else}}<p>No plays available. Check again after listening.</p>{{end}}
+  {{end}}
+  <details>
+    <summary>How does Needle match plays?</summary>
+    <p>Needle compares artists, titles and estimated start times. It holds back possible matches to avoid counting a play twice and checks again before sending your selection.</p>
+  </details>
+{{end}}
+{{template "closing" .}}
+
+{{define "record"}}
+<section class="record">
+  <div class="disc{{if eq .Status "Now Playing"}} spinning{{end}}" aria-hidden="true">
+    {{if .Art}}<img src="{{.Art}}" alt="" referrerpolicy="no-referrer">{{end}}
+  </div>
+  <div>
+    <h2>{{.Status}}</h2>
+    {{if and .First (eq .Status "Now Playing")}}<span class="metadata">Estimated from Apple Music</span><br>{{end}}
+    <strong>{{.Title}}</strong> by {{.Artist}}{{if .Album}} &middot; <em>{{.Album}}</em>{{end}}
+  </div>
+</section>
+{{end}}

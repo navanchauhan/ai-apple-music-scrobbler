@@ -1,0 +1,23 @@
+[Unit]
+Description=Needle Apple Music scrobbler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=needle
+WorkingDirectory=/var/lib/needle
+EnvironmentFile=/etc/needle.env
+Environment=DATA_DIR=/var/lib/needle
+ExecStart=/usr/local/bin/needle
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

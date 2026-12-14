@@ -1,0 +1,44 @@
+{{define "opening"}}
+<!doctype html>
+<html lang="en" data-edition="{{if .Night}}night{{else}}day{{end}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Needle · {{if eq .View "journal"}}Listening journal{{else if eq .View "connections"}}Connections{{else if eq .View "review"}}Review history{{else}}Apple Music to Last.fm{{end}}</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/journal.css">
+</head>
+<body>
+  <aside>
+    <a class="wordmark" href="{{.Base}}">Needle</a>
+    <nav aria-label="Contents">
+      {{if .View}}
+        {{if .Linked}}
+          <a href="{{.Base}}" id="journal" {{if eq .View "journal"}}aria-current="page"{{end}}>Listening journal</a>
+          <a href="{{.Base}}?view=review" id="review" {{if eq .View "review"}}aria-current="page"{{end}}>Review history</a>
+        {{end}}
+        <a href="{{.Base}}?view=connections" id="connections" {{if eq .View "connections"}}aria-current="page"{{end}}>Connections</a>
+      {{else}}
+        <a href="#how">How it works</a>
+        <a href="#faq">Questions</a>
+        <a href="/demo">Demo journal</a>
+      {{end}}
+    </nav>
+    <footer>
+      {{if .Demo}}<p>Demo account</p>{{else if .Username}}<p>@{{.Username}}</p>{{else if not .View}}<p>By <a href="https://web.navan.dev/">Navan Chauhan</a></p>{{end}}
+      <form action="{{.Action}}" method="post">
+        <input type="hidden" name="return" value="{{.Return}}">
+        <button name="op" value="theme" id="theme">{{if .Night}}Day mode{{else}}Night mode{{end}}</button>
+        {{if .Demo}}<a href="/" id="login">Exit demo</a>{{else if .View}}<button id="login" name="op" value="logout">Sign out</button>{{else}}<a id="login" href="/api/login">Sign in</a>{{end}}
+      </form>
+    </footer>
+  </aside>
+  <main {{if not .View}}class="reading"{{end}}>
+  {{if .Message}}<p role="status" id="notice">{{.Message}}</p>{{end}}
+{{end}}
+{{define "closing"}}
+  </main>
+</body>
+</html>
+{{end}}

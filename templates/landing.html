@@ -1,0 +1,41 @@
+{{template "opening" .}}
+<h1>A journal for Apple Music</h1>
+<p>Needle adds the songs you play on Apple Music to your Last.fm profile. Each entry in your listening history is called a <em>scrobble</em>.</p>
+{{if .Setup}}
+<p id="setup">To enable sign-in, configure WorkOS, Apple Music and Last.fm using the <a href="https://github.com/navanchauhan/ai-apple-music-scrobbler">setup guide</a> and restart Needle.</p>
+{{end}}
+<p class="invitation"><a id="start" href="/api/login">Sign in to Needle</a> or <a id="demo" href="/demo">browse a sample journal</a>.</p>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li>Connect Apple Music so Needle can read your listening history.</li>
+    <li>Link your Last.fm account and give Needle permission to add scrobbles.</li>
+    <li>Listen as usual. Needle checks for new plays and checks for duplicates using Last.fm history when available or its own records otherwise, even when this page is closed.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details>
+    <summary>Can I listen on more than one device?</summary>
+    <p>Yes, as long as <em>Use Listening History</em> is enabled on each device. Plays need to appear under the same Apple Music account.</p>
+  </details>
+  <details>
+    <summary>What happens to earlier plays?</summary>
+    <p>Needle starts with your next play. In <em>Review history</em>, you can compare the tracks Apple still has available with the last 14 days on Last.fm or the local record on a server without history access and add missing plays yourself.</p>
+  </details>
+  <details>
+    <summary>How accurate is the journal?</summary>
+    <p>Apple gives Needle an ordered list without exact play times. Needle uses the first time it sees a new song as its estimated start. Checks after a quiet period may catch a song late. Suspected skips and groups of tracks that arrive together go to review. A stopped song can remain at the top of the list, so some skips may still count.</p>
+  </details>
+  <details>
+    <summary>What does Needle store?</summary>
+    <p>Needle stores your sign-in ID, Last.fm username, encrypted service credentials, up to 300 recent Apple tracks with observation times, 14 days of matching records, pending submissions, your total and the last 30 accepted scrobbles. Disconnecting clears this information from Needle. Your Last.fm history stays intact.</p>
+  </details>
+  <details>
+    <summary>Can I host my own copy?</summary>
+    <p>Yes. Needle runs as a single Go program and uses SQLite. The <a href="https://github.com/navanchauhan/ai-apple-music-scrobbler">source and installation notes</a> are on GitHub.</p>
+  </details>
+</section>
+{{template "closing" .}}
