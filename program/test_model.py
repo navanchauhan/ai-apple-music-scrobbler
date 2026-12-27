@@ -2,13 +2,28 @@ import json,unittest,base64
 from pathlib import Path
 from model import *
 from services import unseal
-ROOT=Path(__file__).resolve().parent.parent
+ROOT=Path(__file__).resolve().parent
 class Test(unittest.TestCase):
+    def test_initial_activity_and_chronological_recent(self):
+        t=1800000000
+        r=record()
+        watch(r,[],t)
+        self.assertEqual(interval(r,t),10)
+        self.assertEqual(r['Head'],[])
+        r['Activity']=t-90000;r['Head']=None
+        watch(r,[dict(ID='fresh')],t)
+        self.assertEqual(interval(r,t),10)
+        r['Activity']=t-90000
+        watch(r,[dict(ID='different')],t)
+        self.assertEqual(interval(r,t),10)
+        r['Recent']=[play(dict(Time=t-60,Title='Newest')),play(dict(Time=t-120,Title='Old'))]
+        counted(r,play(dict(Time=t-3600,Title='From review')),True)
+        self.assertEqual([p['Title'] for p in r['Recent']],['Newest','Old','From review'])
     def test_seal(self):
-        x=json.loads((ROOT/'.spec/fixtures/sealed.json').read_text())
+        x=json.loads((ROOT/'fixtures/sealed.json').read_text())
         for v in x['values']:self.assertEqual(unseal(base64.b64decode(x['SECRET']),v['stored'],v['additional_data']),v['plain'])
     def test_examples(self):
-        x=json.loads((ROOT/'.spec/examples.json').read_text());t=1800000000
+        x=json.loads((ROOT/'fixtures/examples.json').read_text());t=1800000000
         def track(s):
             q=x['tracks'][s];return dict(ID=s,Title=q['title'],Artist=q['artist'],Seconds=q['seconds'])
         def convert(s):

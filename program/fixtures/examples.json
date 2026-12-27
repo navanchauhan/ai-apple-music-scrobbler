@@ -1,0 +1,325 @@
+{
+ "about": [
+  "Each case is one comparison ('Compare history') by a listener with both accounts connected and nothing paused.",
+  "Lists are newest first. Times are seconds before the comparison ('ago'). `expect` gives, for every kept play in order, its status, its label and its start (null: none), before anything is sent.",
+  "`stored` plays without a label, times or `counted` were on the list when watching began. `held` is how many plays count as held for review. `queued` plays are then sent by the next check.",
+  "All names are invented. Every case was run against the original."
+ ],
+ "tracks": {
+  "A": {"title": "Harbour Static", "artist": "Opal Quarry", "seconds": 200},
+  "B": {"title": "Copper Weather", "artist": "Fern Meridian", "seconds": 181},
+  "C": {"title": "Slow Compass", "artist": "Willow Engine", "seconds": 184},
+  "D": {"title": "Jingle", "artist": "Marble Archive", "seconds": 30},
+  "E": {"title": "Long Viaduct", "artist": "The Harbour Clocks", "seconds": 600},
+  "F": {"title": "Don't Fold (Night Mix)", "artist": "Juniper & Rust", "seconds": 240}
+ },
+ "cases": [
+  {
+   "name": "One new track",
+   "shows": ["DET-2", "DET-6"],
+   "stored": [
+    {"track": "A"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["B", "A"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "B", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Two at once",
+   "shows": ["DET-6", "DET-7"],
+   "stored": [
+    {"track": "A"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["B", "C", "A"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "B", "status": "Missing", "label": "Batch arrival", "started_ago": 0},
+    {"track": "C", "status": "Missing", "label": "Batch arrival", "started_ago": 184},
+    {"track": "A", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 2
+  },
+  {
+   "name": "Too little time for a batch",
+   "shows": ["DET-7"],
+   "stored": [
+    {"track": "A", "started_ago": 100, "counted": true}
+   ],
+   "last_check_ago": 10,
+   "apple": ["B", "E", "A"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "B", "status": "Missing", "label": "Batch arrival", "started_ago": 0},
+    {"track": "E", "status": "Missing", "label": "Batch arrival", "started_ago": 74},
+    {"track": "A", "status": "Already counted", "label": "", "started_ago": 100}
+   ],
+   "held": 2,
+   "arithmetic": "gap 100, count 2, total 600 + 200 = 800; E starts 1 + floor(98 × 599 / 798) = 74 seconds before B"
+  },
+  {
+   "name": "Skipped",
+   "shows": ["DET-5"],
+   "stored": [
+    {"track": "A", "label": "Observing", "first_seen_ago": 20, "seen_before_ago": 30, "started_ago": 20},
+    {"track": "B"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["C", "A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "C", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Missing", "label": "Likely skip", "started_ago": 20},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 1
+  },
+  {
+   "name": "Perhaps heard",
+   "shows": ["DET-5"],
+   "stored": [
+    {"track": "A", "label": "Observing", "first_seen_ago": 95, "seen_before_ago": 106, "started_ago": 95},
+    {"track": "B"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["C", "A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "C", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Missing", "label": "Uncertain transition", "started_ago": 95},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 1
+  },
+  {
+   "name": "Heard for long enough",
+   "shows": ["DET-4", "DET-5"],
+   "stored": [
+    {"track": "A", "label": "Observing", "first_seen_ago": 150, "seen_before_ago": 160, "started_ago": 150},
+    {"track": "B"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["C", "A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "C", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Missing", "label": "Estimated play", "started_ago": 150},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 0,
+   "queued": ["A"]
+  },
+  {
+   "name": "Nobody was looking",
+   "shows": ["DET-5"],
+   "stored": [
+    {"track": "A", "label": "Observing", "first_seen_ago": 500, "seen_before_ago": 510, "started_ago": 500},
+    {"track": "B"}
+   ],
+   "last_check_ago": 100,
+   "apple": ["C", "A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "C", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Missing", "label": "Polling gap", "started_ago": 500},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 1
+  },
+  {
+   "name": "Same track again",
+   "shows": ["DET-9"],
+   "stored": [
+    {"track": "A", "started_ago": 1000, "counted": true},
+    {"track": "B"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["A", "A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "A", "status": "Observing", "label": "Observing", "started_ago": 0},
+    {"track": "A", "status": "Already counted", "label": "", "started_ago": 1000},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Too short to count",
+   "shows": ["DET-6"],
+   "stored": [
+    {"track": "A"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["D", "A"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "D", "status": "Ineligible", "label": "Ineligible", "started_ago": 0},
+    {"track": "A", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Lost the thread",
+   "shows": ["DET-8"],
+   "stored": [
+    {"track": "A"},
+    {"track": "B"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["C", "E"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "C", "status": "Time needed", "label": "", "started_ago": null},
+    {"track": "E", "status": "Time needed", "label": "", "started_ago": null}
+   ],
+   "held": 0,
+   "problem": "Apple history no longer overlaps the last check. Review history to recover missing plays."
+  },
+  {
+   "name": "Near and far on Last.fm",
+   "shows": ["MATCH-1", "MATCH-2", "MATCH-3"],
+   "stored": [
+    {"track": "F", "started_ago": 1000},
+    {"track": "A", "started_ago": 3000},
+    {"track": "B", "started_ago": 5000},
+    {"track": "E", "started_ago": 8000}
+   ],
+   "last_check_ago": 10,
+   "apple": ["F", "A", "B", "E"],
+   "lastfm": [
+    {"track": "F", "started_ago": 970},
+    {"track": "A", "started_ago": 2700},
+    {"track": "B", "started_ago": 5301},
+    {"track": "E", "started_ago": 8600}
+   ],
+   "ledger": [],
+   "expect": [
+    {"track": "F", "status": "Already counted", "label": "", "started_ago": 1000},
+    {"track": "A", "status": "Possible match", "label": "", "started_ago": 3000},
+    {"track": "B", "status": "Missing", "label": "", "started_ago": 5000},
+    {"track": "E", "status": "Possible match", "label": "", "started_ago": 8000}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Three plays, two scrobbles",
+   "shows": ["MATCH-4"],
+   "stored": [
+    {"track": "B", "started_ago": 1000},
+    {"track": "B", "started_ago": 1181},
+    {"track": "B", "started_ago": 1362}
+   ],
+   "last_check_ago": 10,
+   "apple": ["B", "B", "B"],
+   "lastfm": [
+    {"track": "B", "started_ago": 999},
+    {"track": "B", "started_ago": 1362}
+   ],
+   "ledger": [],
+   "expect": [
+    {"track": "B", "status": "Already counted", "label": "", "started_ago": 1000},
+    {"track": "B", "status": "Missing", "label": "", "started_ago": 1181},
+    {"track": "B", "status": "Already counted", "label": "", "started_ago": 1362}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Filling in a time",
+   "shows": ["MATCH-5"],
+   "stored": [
+    {"track": "A"},
+    {"track": "B"},
+    {"track": "C"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["A", "B", "C"],
+   "lastfm": [
+    {"track": "A", "started_ago": 1000},
+    {"track": "C", "started_ago": 1365}
+   ],
+   "ledger": [],
+   "expect": [
+    {"track": "A", "status": "Likely match", "label": "", "started_ago": 1000},
+    {"track": "B", "status": "Missing", "label": "", "started_ago": 1181},
+    {"track": "C", "status": "Likely match", "label": "", "started_ago": 1365}
+   ],
+   "held": 0,
+   "arithmetic": "B starts 181 seconds before A. C would start 184 before that, 1365 ago, and Last.fm agrees"
+  },
+  {
+   "name": "Not filling in a time",
+   "shows": ["MATCH-5"],
+   "stored": [
+    {"track": "A"},
+    {"track": "B"},
+    {"track": "C"}
+   ],
+   "last_check_ago": 10,
+   "apple": ["A", "B", "C"],
+   "lastfm": [
+    {"track": "A", "started_ago": 1000},
+    {"track": "C", "started_ago": 1400}
+   ],
+   "ledger": [],
+   "expect": [
+    {"track": "A", "status": "Likely match", "label": "", "started_ago": 1000},
+    {"track": "B", "status": "Time needed", "label": "", "started_ago": null},
+    {"track": "C", "status": "Likely match", "label": "", "started_ago": 1400}
+   ],
+   "held": 0
+  },
+  {
+   "name": "The ledger does not hide a repeat",
+   "shows": ["MATCH-6"],
+   "stored": [
+    {"track": "A", "started_ago": 1000},
+    {"track": "A", "started_ago": 1250}
+   ],
+   "last_check_ago": 10,
+   "apple": ["A", "A"],
+   "lastfm": [
+    {"track": "A", "started_ago": 1250}
+   ],
+   "ledger": [
+    {"track": "A", "started_ago": 1250}
+   ],
+   "expect": [
+    {"track": "A", "status": "Missing", "label": "", "started_ago": 1000},
+    {"track": "A", "status": "Already counted", "label": "", "started_ago": 1250}
+   ],
+   "held": 0
+  },
+  {
+   "name": "Too old",
+   "shows": ["MATCH-7"],
+   "stored": [
+    {"track": "A", "started_ago": 1000},
+    {"track": "B", "started_ago": 1210200}
+   ],
+   "last_check_ago": 10,
+   "apple": ["A", "B"],
+   "lastfm": [],
+   "ledger": [],
+   "expect": [
+    {"track": "A", "status": "Missing", "label": "", "started_ago": 1000},
+    {"track": "B", "status": "Outside window", "label": "", "started_ago": 1210200}
+   ],
+   "held": 0
+  }
+ ]
+}

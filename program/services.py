@@ -38,6 +38,7 @@ class App:
         self.applekey=None
         try:self.applekey=serialization.load_pem_private_key(e.get('APPLE_PRIVATE_KEY','').replace('\\n','\n').encode(),None)
         except Exception:pass
+        if not isinstance(self.applekey,ec.EllipticCurvePrivateKey) or not isinstance(self.applekey.curve,ec.SECP256R1):self.applekey=None
         folder=e.get('DATA_DIR','data');os.makedirs(folder,mode=0o700,exist_ok=True)
         self.path=os.path.join(folder,'needle.sqlite');self.db_lock=threading.Lock();self.lock=threading.Lock();self.locks={};self.pace_lock=threading.Lock();self.next_apple=0;self.block=0;self.backoff=0;self.local_until=0;self.live={}
         with self.db() as c:

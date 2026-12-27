@@ -6,7 +6,7 @@ from services import *
 HERE=Path(__file__).resolve().parent
 class Providers(unittest.TestCase):
     def test_fake_requests_and_storage(self):
-        fixture=json.loads((HERE.parent/'.spec/fixtures/provider-messages.json').read_text())
+        fixture=json.loads((HERE/'fixtures/provider-messages.json').read_text())
         fake_key=ec.generate_private_key(ec.SECP256R1()).private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()).decode()
         with tempfile.TemporaryDirectory(dir=HERE) as folder:
             env=dict(DATA_DIR=folder,SECRET=base64.b64encode(os.urandom(32)).decode(),APPLE_PRIVATE_KEY=fake_key,APPLE_TEAM_ID='TEAM',APPLE_KEY_ID='KEY',LASTFM_KEY='KEY',LASTFM_SECRET='SECRET')

@@ -1,0 +1,118 @@
+{
+ "round": 1,
+ "verdict": "rejected",
+ "language": "Python",
+ "archive": "sha256:53f043417f956b6048ceb3211397303fdfb663719849279a91b81b35008cb799",
+ "built_from_spec_package": "sha256:5272e4b82a33f42cad4da7aef37d7020ee507b359c1fcc95fe6058bd436d76ec",
+ "charter_receipt": "sha256:f85fc4024feffcf2fdd3dc98f60e6b852383a49b52f550aead26315e92c3a8d9",
+ "results": [
+  {
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 62,
+    "failed": 17
+   }
+  },
+  {
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 61,
+    "failed": 18
+   }
+  },
+  {
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 62,
+    "failed": 17
+   }
+  }
+ ],
+ "areas_in_run_1": {
+  "detect": {
+   "passed": 11,
+   "failed": 1
+  },
+  "visual": {
+   "passed": 0,
+   "failed": 1
+  },
+  "public": {
+   "passed": 3,
+   "failed": 2
+  },
+  "auth": {
+   "passed": 2,
+   "failed": 2
+  },
+  "connect": {
+   "passed": 2,
+   "failed": 2
+  },
+  "match": {
+   "passed": 7,
+   "failed": 0
+  },
+  "submit": {
+   "passed": 8,
+   "failed": 0
+  },
+  "review": {
+   "passed": 3,
+   "failed": 3
+  },
+  "failures": {
+   "passed": 7,
+   "failed": 0
+  },
+  "live": {
+   "passed": 4,
+   "failed": 0
+  },
+  "storage": {
+   "passed": 4,
+   "failed": 0
+  },
+  "operations": {
+   "passed": 3,
+   "failed": 1
+  },
+  "published": {
+   "passed": 2,
+   "failed": 0
+  },
+  "layout": {
+   "passed": 6,
+   "failed": 2
+  },
+  "musickit": {
+   "passed": 0,
+   "failed": 3
+  }
+ },
+ "database_handed_back_to_the_original": "4 of 4 scenarios passed, twice; nothing lost, nothing sent twice",
+ "services": "Stand-ins on one machine. No real account was used.",
+ "files": {
+  "program/NOTES.md": "sha256:4affca243e367f71e63578da57da15ff02b957267f7837046abf8973fac07679",
+  "program/kit.js": "sha256:e29497c6bc107f53a4b67c393c7896812dffe8f076057ae18821f7d81d2e5f9e",
+  "program/live.js": "sha256:945fb65df8899285f2f21ac89b000fb20054e40b90a9f81931ff3f7b5487d579",
+  "program/model.py": "sha256:faaf04aabcd1c4a15ba277c44c2ad040c10f417fa74c2a8e9e77b3fb6d8a32d7",
+  "program/needle.py": "sha256:f94f80c0aadecd43c1f861eb34a32115c3b5c49851f8d68a19925ba89b97d9a6",
+  "program/pages.py": "sha256:cf40b2cde99695eb48d9af2d3b0469e6b0ac9b5d1dfea516808eb7485aa010bc",
+  "program/run": "sha256:715270b092f04a1231fd63a56f748a22dd656534822f8c190b1bada609415a0f",
+  "program/services.py": "sha256:fafc9d68abb43e184275cc6b66000cc24fe2528da4923c6b69f3d0ecf9aa79e1",
+  "program/style.css": "sha256:b9b15731e4f6efdbd25ef38ac0e6727070fece14e06b3cbb052728fe69872b7a",
+  "program/test_http.py": "sha256:ea5f6199f3cbce158bfb14c05b599286f22b9db18b99b45b3536fc17d5edccd8",
+  "program/test_model.py": "sha256:59a383f8a904252b5cfd9adac9a765d15a71817253717420057b33ea222e9c8f",
+  "program/test_services.py": "sha256:791fea8b00a74276449310ec9cc9f73e669f7ac8c4840b87209d96ad08170b48"
+ }
+}

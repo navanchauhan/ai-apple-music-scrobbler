@@ -36,6 +36,7 @@ def overlap(ids,head):
         if ids[i:i+n]==head[:n]:return i
     return None
 def watch(r,tracks,t):
+    if r['Head'] is None:r['Activity']=t
     if not tracks:
         if r['Head'] is None:r['Head']=[]
         r['Checked']=t
@@ -44,6 +45,7 @@ def watch(r,tracks,t):
     head=r['Head']; old=r['Window']; prev=r['LastPoll']
     n=overlap(ids,head)
     if head is None or n is None:
+        r['Activity']=t
         if head is not None:r['Issue']=OVERLAP
         r['Window']=[play(p) for p in tracks]
     else:
@@ -115,4 +117,4 @@ def counted(r,p,sent=False):
     for q in r['Window']:
         if q.get('Key')==p.get('Key'):q.update(p)
     if not ledger_exact(p,r['Ledger']):r['Ledger'].append({k:p.get(k) for k in ('Key','Title','Artist','Time')})
-    if sent:r['Total']+=1;r['Recent'].insert(0,dict(p));r['Recent']=r['Recent'][:30]
+    if sent:r['Total']+=1;r['Recent'].insert(0,dict(p));r['Recent']=sorted(r['Recent'],key=lambda p:p.get('Time',0),reverse=True)[:30]

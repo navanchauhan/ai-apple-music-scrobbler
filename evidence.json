@@ -1,10 +1,11 @@
 {
- "round": 1,
+ "round": 2,
  "verdict": "rejected",
  "language": "Python",
- "archive": "sha256:53f043417f956b6048ceb3211397303fdfb663719849279a91b81b35008cb799",
- "built_from_spec_package": "sha256:5272e4b82a33f42cad4da7aef37d7020ee507b359c1fcc95fe6058bd436d76ec",
- "charter_receipt": "sha256:f85fc4024feffcf2fdd3dc98f60e6b852383a49b52f550aead26315e92c3a8d9",
+ "archive": "sha256:1a7e7a4cb1f493852d854353c61248c250f32acf34dd5aa44e75b0da24ecb44b",
+ "archive_as_sent": "sha256:b339c2369368c0cf62a9012df3c84f3c79c53fd7833984a3e8d7187619aec8d2",
+ "built_from_spec_package": "sha256:a4dc32fa7edb9b377f89336bd97401dca83f77d9dbf2f36838b5fe3e340a43c2",
+ "charter_receipt": "sha256:fc2cf23f0d52167e29b99aa2d172902e2b6eb224d39e148792e9691a44236b1a",
  "results": [
   {
    "original": {
@@ -12,8 +13,8 @@
     "failed": 0
    },
    "candidate": {
-    "passed": 62,
-    "failed": 17
+    "passed": 77,
+    "failed": 2
    }
   },
   {
@@ -22,8 +23,8 @@
     "failed": 0
    },
    "candidate": {
-    "passed": 61,
-    "failed": 18
+    "passed": 77,
+    "failed": 2
    }
   },
   {
@@ -32,31 +33,41 @@
     "failed": 0
    },
    "candidate": {
-    "passed": 62,
-    "failed": 17
+    "passed": 77,
+    "failed": 2
+   }
+  },
+  {
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 77,
+    "failed": 2
    }
   }
  ],
  "areas_in_run_1": {
   "detect": {
-   "passed": 11,
-   "failed": 1
+   "passed": 12,
+   "failed": 0
   },
   "visual": {
-   "passed": 0,
-   "failed": 1
+   "passed": 1,
+   "failed": 0
   },
   "public": {
-   "passed": 3,
-   "failed": 2
+   "passed": 5,
+   "failed": 0
   },
   "auth": {
-   "passed": 2,
-   "failed": 2
+   "passed": 4,
+   "failed": 0
   },
   "connect": {
-   "passed": 2,
-   "failed": 2
+   "passed": 4,
+   "failed": 0
   },
   "match": {
    "passed": 7,
@@ -67,8 +78,8 @@
    "failed": 0
   },
   "review": {
-   "passed": 3,
-   "failed": 3
+   "passed": 5,
+   "failed": 1
   },
   "failures": {
    "passed": 7,
@@ -83,36 +94,116 @@
    "failed": 0
   },
   "operations": {
-   "passed": 3,
-   "failed": 1
+   "passed": 4,
+   "failed": 0
   },
   "published": {
    "passed": 2,
    "failed": 0
   },
   "layout": {
-   "passed": 6,
-   "failed": 2
+   "passed": 8,
+   "failed": 0
   },
   "musickit": {
-   "passed": 0,
-   "failed": 3
+   "passed": 2,
+   "failed": 1
   }
  },
- "database_handed_back_to_the_original": "4 of 4 scenarios passed, twice; nothing lost, nothing sent twice",
+ "pictures": {
+  "landing-desktop": {
+   "content": 0.94,
+   "colour": 1.0
+  },
+  "landing-tablet": {
+   "content": 0.95,
+   "colour": 1.0
+  },
+  "landing-phone": {
+   "content": 0.91,
+   "colour": 0.97
+  },
+  "journal-desktop": {
+   "content": 0.99,
+   "colour": 1.0
+  },
+  "journal-tablet": {
+   "content": 0.95,
+   "colour": 1.0
+  },
+  "journal-phone": {
+   "content": 0.86,
+   "colour": 1.0
+  },
+  "journal-night-desktop": {
+   "content": 0.98,
+   "colour": 1.0
+  },
+  "journal-night-tablet": {
+   "content": 0.92,
+   "colour": 1.0
+  },
+  "journal-night-phone": {
+   "content": 0.84,
+   "colour": 1.0
+  },
+  "review-desktop": {
+   "content": 0.9,
+   "colour": 1.0
+  },
+  "review-tablet": {
+   "content": 0.86,
+   "colour": 1.0
+  },
+  "review-phone": {
+   "content": 0.9,
+   "colour": 1.0
+  },
+  "connections-desktop": {
+   "content": 0.98,
+   "colour": 1.0
+  },
+  "connections-tablet": {
+   "content": 0.93,
+   "colour": 1.0
+  },
+  "connections-phone": {
+   "content": 0.97,
+   "colour": 1.0
+  }
+ },
+ "database_handed_back_to_the_original": "2 of 4 scenarios passed, twice. The other two stopped at the wrong address after \"Sync now\". A diagnostic that allowed that address passed all 4; nothing was lost or sent twice",
  "services": "Stand-ins on one machine. No real account was used.",
  "files": {
-  "program/NOTES.md": "sha256:4affca243e367f71e63578da57da15ff02b957267f7837046abf8973fac07679",
-  "program/kit.js": "sha256:e29497c6bc107f53a4b67c393c7896812dffe8f076057ae18821f7d81d2e5f9e",
+  "program/DEPENDENCIES.md": "sha256:d064ccab4953c7944aee7ca97954ec5faf310ff26a178a43a3b7f4452adc0b64",
+  "program/NOTES.md": "sha256:dec15aaed0d81ebe9c6067585719e3904ecffccc6529cdf9bb88ef237826aaef",
+  "program/SHA256SUMS": "sha256:d74941d75269ffef789778112a09dd3e4f9c65c8c6e50e7e6b6ede69977ef967",
+  "program/assets/README.md": "sha256:c63a66b2d6c4ac31cf73e05f9e9612fe615841f4649376dda1637332ebd8d7bc",
+  "program/assets/copy.md": "sha256:205183257aa10952ffc1236b785879f53b39f9e3d0d8c08e536740d891dbd4fd",
+  "program/assets/fonts/Abril-LICENSE.txt": "sha256:4e65e75d5b12be85144934d41e8a1895c14600ff6f56467d46acf73440adf0e0",
+  "program/assets/fonts/EBGaramond-Bold.woff2": "sha256:89a8fe92d4f67e5a075de9bd76dd3e1870cced761b66d0a2fd0d1173ac2cfc2f",
+  "program/assets/fonts/EBGaramond-BoldItalic.woff2": "sha256:8efafe918b233297e4c3788e9f91770de61cbc4536400ccddab5a90c4fcf6784",
+  "program/assets/fonts/EBGaramond-Italic.woff2": "sha256:f0a8689bcf93c06d3ece72f4366cc378fd21d5f36a9e82218f50636269ba0ce6",
+  "program/assets/fonts/EBGaramond-OFL.txt": "sha256:058611bd968817d532cedeab6acaa055e882d365a88523df00e7917ad7a0f704",
+  "program/assets/fonts/EBGaramond-Regular.woff2": "sha256:1b2a82ee1526229ad9ba4f452d0d840280335e642aee9812296aac60d9144500",
+  "program/assets/fonts/abril.woff2": "sha256:edf7a1f3bc22e815ea426b102fa0493d20af482b242066e689a1263ebb2eeb68",
+  "program/fixtures/examples.json": "sha256:90a023f16199e4a648571a21cc3efeb998468433dc444a3d20f6cf9429c83c86",
+  "program/fixtures/listener.json": "sha256:64777bed4f03911ffa63dbf891d1f8c98fa2da768685287b5bbc707ef58d061c",
+  "program/fixtures/provider-messages.json": "sha256:127b8d85d7200a13d28e6a027f5a05607b4834a585678948d4d901be7325507d",
+  "program/fixtures/sealed.json": "sha256:09eb17907c7b36e0516f789a95205652f5d4209cabc7abb45a74991d89f0d998",
+  "program/kit.js": "sha256:6840dd0d63b226d3d820b2933341b85a5797fd655500af1cac2a3132ad78694c",
   "program/live.js": "sha256:945fb65df8899285f2f21ac89b000fb20054e40b90a9f81931ff3f7b5487d579",
-  "program/model.py": "sha256:faaf04aabcd1c4a15ba277c44c2ad040c10f417fa74c2a8e9e77b3fb6d8a32d7",
-  "program/needle.py": "sha256:f94f80c0aadecd43c1f861eb34a32115c3b5c49851f8d68a19925ba89b97d9a6",
-  "program/pages.py": "sha256:cf40b2cde99695eb48d9af2d3b0469e6b0ac9b5d1dfea516808eb7485aa010bc",
+  "program/model.py": "sha256:7f040634adcf681c05e2b29aba9f1575cf7cf3de0566c344a2857697c65f90b1",
+  "program/needle.py": "sha256:8d7fcce105fef05b9b69ae1c1051f20f1b6f225b38bbae58c546d305c8416f5c",
+  "program/pages.py": "sha256:4efaec69f12da8a65882e356a77a32c405dcbb243eafd7f024a9e32fd37cdefa",
+  "program/public-assets.json": "sha256:4f9d5404bae36ed2b6f16f57d1df8465e94647af707dc9cf26372a83641605ef",
   "program/run": "sha256:715270b092f04a1231fd63a56f748a22dd656534822f8c190b1bada609415a0f",
-  "program/services.py": "sha256:fafc9d68abb43e184275cc6b66000cc24fe2528da4923c6b69f3d0ecf9aa79e1",
-  "program/style.css": "sha256:b9b15731e4f6efdbd25ef38ac0e6727070fece14e06b3cbb052728fe69872b7a",
-  "program/test_http.py": "sha256:ea5f6199f3cbce158bfb14c05b599286f22b9db18b99b45b3536fc17d5edccd8",
-  "program/test_model.py": "sha256:59a383f8a904252b5cfd9adac9a765d15a71817253717420057b33ea222e9c8f",
-  "program/test_services.py": "sha256:791fea8b00a74276449310ec9cc9f73e669f7ac8c4840b87209d96ad08170b48"
+  "program/services.py": "sha256:75268206cda20fe351d585616ee13cab6e3ec86feacc1595e5070b2847c31643",
+  "program/style.css": "sha256:2cd6ffc5e38aaa8b9903ff1f78719929a1036cdec3c86babc1bd2c2f1ce0cc5f",
+  "program/test_http.py": "sha256:9464dfb040f010e1ff907d5f89b4d6652b46e07fc81a23aabbaa4352b8250cb0",
+  "program/test_kit.js": "sha256:0c1a3fecb2398166c79be37f3ac31ca42f2a57d08c82ca9bd8da0261f12fcbfc",
+  "program/test_model.py": "sha256:232e2b3f968a415b352efbdc7ddbe9399df3e08743b46470afe1fc0667cacf5f",
+  "program/test_pages.py": "sha256:f40ba28b7d4adc8a3be3a431c13db15ad711db484e69ea16cbc519b88586b71e",
+  "program/test_services.py": "sha256:e6053770e3b33a9fe6ff2888162a76b297ba05125ba92765ded90f00d2700dda"
  }
 }

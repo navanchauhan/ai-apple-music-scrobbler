@@ -1,0 +1,62 @@
+[
+  {
+    "source": ".spec/resources/fonts/Abril-LICENSE.txt",
+    "destination": "assets/fonts/Abril-LICENSE.txt",
+    "sha256": "4e65e75d5b12be85144934d41e8a1895c14600ff6f56467d46acf73440adf0e0"
+  },
+  {
+    "source": ".spec/resources/fonts/EBGaramond-Bold.woff2",
+    "destination": "assets/fonts/EBGaramond-Bold.woff2",
+    "sha256": "89a8fe92d4f67e5a075de9bd76dd3e1870cced761b66d0a2fd0d1173ac2cfc2f"
+  },
+  {
+    "source": ".spec/resources/fonts/EBGaramond-BoldItalic.woff2",
+    "destination": "assets/fonts/EBGaramond-BoldItalic.woff2",
+    "sha256": "8efafe918b233297e4c3788e9f91770de61cbc4536400ccddab5a90c4fcf6784"
+  },
+  {
+    "source": ".spec/resources/fonts/EBGaramond-Italic.woff2",
+    "destination": "assets/fonts/EBGaramond-Italic.woff2",
+    "sha256": "f0a8689bcf93c06d3ece72f4366cc378fd21d5f36a9e82218f50636269ba0ce6"
+  },
+  {
+    "source": ".spec/resources/fonts/EBGaramond-OFL.txt",
+    "destination": "assets/fonts/EBGaramond-OFL.txt",
+    "sha256": "058611bd968817d532cedeab6acaa055e882d365a88523df00e7917ad7a0f704"
+  },
+  {
+    "source": ".spec/resources/fonts/EBGaramond-Regular.woff2",
+    "destination": "assets/fonts/EBGaramond-Regular.woff2",
+    "sha256": "1b2a82ee1526229ad9ba4f452d0d840280335e642aee9812296aac60d9144500"
+  },
+  {
+    "source": ".spec/resources/fonts/abril.woff2",
+    "destination": "assets/fonts/abril.woff2",
+    "sha256": "edf7a1f3bc22e815ea426b102fa0493d20af482b242066e689a1263ebb2eeb68"
+  },
+  {
+    "source": ".spec/copy.md",
+    "destination": "assets/copy.md",
+    "sha256": "205183257aa10952ffc1236b785879f53b39f9e3d0d8c08e536740d891dbd4fd"
+  },
+  {
+    "source": ".spec/examples.json",
+    "destination": "fixtures/examples.json",
+    "sha256": "90a023f16199e4a648571a21cc3efeb998468433dc444a3d20f6cf9429c83c86"
+  },
+  {
+    "source": ".spec/fixtures/listener.json",
+    "destination": "fixtures/listener.json",
+    "sha256": "64777bed4f03911ffa63dbf891d1f8c98fa2da768685287b5bbc707ef58d061c"
+  },
+  {
+    "source": ".spec/fixtures/provider-messages.json",
+    "destination": "fixtures/provider-messages.json",
+    "sha256": "127b8d85d7200a13d28e6a027f5a05607b4834a585678948d4d901be7325507d"
+  },
+  {
+    "source": ".spec/fixtures/sealed.json",
+    "destination": "fixtures/sealed.json",
+    "sha256": "09eb17907c7b36e0516f789a95205652f5d4209cabc7abb45a74991d89f0d998"
+  }
+]

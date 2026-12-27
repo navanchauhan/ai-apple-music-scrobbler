@@ -38,11 +38,11 @@ class Handler(BaseHTTPRequestHandler):
         if p in ('/','/demo'):
             r=self.get_demo() if p=='/demo' else app.load(self.id) if self.id else record()
             strict=bool(self.id and app.applekey and (not r['Apple'] or r['Issue']=='Reconnect Apple Music') and (not connected(r) or q.get('view')=='connections'))
-            return self.response(body=render(app,r,p,q,self.night,bool(self.id)),strict=strict)
+            return self.response(body=render(app,r,p,q,self.night,bool(self.id),self.path),strict=strict)
         if p.startswith('/fonts/'):
             name=p.split('/')[-1]
             if name in ['abril.woff2','EBGaramond-Regular.woff2','EBGaramond-Bold.woff2','EBGaramond-Italic.woff2','EBGaramond-BoldItalic.woff2']:
-                return self.response(body=(ROOT/'.spec/resources/fonts'/name).read_bytes(),ctype='font/woff2')
+                return self.response(body=(ROOT/'assets/fonts'/name).read_bytes(),ctype='font/woff2')
         if p in ('/style.css','/live.js','/kit.js'):
             return self.response(body=(Path(__file__).parent/p[1:]).read_bytes(),ctype='text/css' if p.endswith('.css') else 'application/javascript')
         if p=='/api/playing':
@@ -108,9 +108,11 @@ class Handler(BaseHTTPRequestHandler):
             f=urllib.parse.parse_qs(self.rfile.read(n).decode(),keep_blank_values=True);v=lambda k:f.get(k,[''])[-1]
             op=v('op');demo_mode=self.q.get('demo')=='1';base='/demo' if demo_mode else '/'
             if op=='theme':
-                target=v('return');u=urllib.parse.urlsplit(target)
-                if not target.startswith('/') or target.startswith('//') or u.scheme or u.netloc or u.path not in ('/','/demo') or '\r' in target or '\n' in target:target=base
-                self.outcookies.append('edition='+('day' if self.night else 'night')+'; Path=/; Max-Age=31536000; SameSite=Lax');return self.redirect(target)
+                raw=v('return')
+                # Bare query string only; a query cannot choose a redirect origin.
+                if any(ord(ch)<32 or ord(ch)==127 for ch in raw) or raw.startswith(('/', '?', '#')):raw=''
+                target=base+('?' + raw if raw else '')
+                self.outcookies.append('edition='+('day' if self.night else 'night')+'; Path=/; Max-Age=31536000; SameSite=Lax'+('; Secure' if app.url.startswith('https:') else ''));return self.redirect(target)
             if not demo_mode and not self.id:return self.redirect('/?notice=auth')
             if demo_mode:
                 r=self.get_demo();target=self.action(r,op,v,f,base,True);self.setcookie('demo',r,3600);return self.redirect(target)
@@ -161,7 +163,7 @@ class Handler(BaseHTTPRequestHandler):
         if op=='sync':
             if r['Paused'] or not demo_mode and now()-r['Checked']<30:return busy
             if demo_mode:r['Checked']=now();return base+'?notice=demo'
-            app.check(self.id,r);return base
+            app.check(self.id,r);return base+'?notice=sync'
         if op=='scan':
             if r['Paused'] or r['Pending']:return busy
             if not demo_mode:app.check(self.id,r,True)

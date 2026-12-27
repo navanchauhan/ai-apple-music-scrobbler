@@ -1,0 +1,1 @@
+Assets vendored from the published reconstruction specification, not from original source: exact product wording (copy.md), EB Garamond and Abril Fatface fonts (licenses included in fonts/). Invented listener data and other public test fixtures are in ../fixtures and permit running and testing this standalone reconstruction without the neighboring spec.
