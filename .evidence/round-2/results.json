@@ -1,0 +1,288 @@
+{
+ "candidate": "sha256:1a7e7a4cb1f493852d854353c61248c250f32acf34dd5aa44e75b0da24ecb44b",
+ "transfer": "sha256:b339c2369368c0cf62a9012df3c84f3c79c53fd7833984a3e8d7187619aec8d2",
+ "spec_package": "sha256:a4dc32fa7edb9b377f89336bd97401dca83f77d9dbf2f36838b5fe3e340a43c2",
+ "judge_package": "sha256:e6a716b8b0ee6d280c7e2d5d3b6e8a10d5e544b8188e89517d35b40d90fbc7c7",
+ "verdict": "rejected",
+ "skipped": 0,
+ "groups_in_run_1": {
+  "detect": {
+   "passed": 12,
+   "failed": 0
+  },
+  "visual": {
+   "passed": 1,
+   "failed": 0
+  },
+  "public": {
+   "passed": 5,
+   "failed": 0
+  },
+  "auth": {
+   "passed": 4,
+   "failed": 0
+  },
+  "connect": {
+   "passed": 4,
+   "failed": 0
+  },
+  "match": {
+   "passed": 7,
+   "failed": 0
+  },
+  "submit": {
+   "passed": 8,
+   "failed": 0
+  },
+  "review": {
+   "passed": 5,
+   "failed": 1
+  },
+  "failures": {
+   "passed": 7,
+   "failed": 0
+  },
+  "live": {
+   "passed": 4,
+   "failed": 0
+  },
+  "storage": {
+   "passed": 4,
+   "failed": 0
+  },
+  "operations": {
+   "passed": 4,
+   "failed": 0
+  },
+  "published": {
+   "passed": 2,
+   "failed": 0
+  },
+  "layout": {
+   "passed": 8,
+   "failed": 0
+  },
+  "musickit": {
+   "passed": 2,
+   "failed": 1
+  }
+ },
+ "runs": [
+  {
+   "seed": "ac378b6361569f3b",
+   "same_as_round_1": true,
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 77,
+    "failed": 2,
+    "failures": {
+     "review.manual_check": "differs from the spec",
+     "musickit.apple_window_problems": "spec contradicts the judge"
+    }
+   }
+  },
+  {
+   "seed": "f7d37f3dbeffbca1",
+   "same_as_round_1": true,
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 77,
+    "failed": 2,
+    "failures": {
+     "review.manual_check": "differs from the spec",
+     "musickit.apple_window_problems": "spec contradicts the judge"
+    }
+   }
+  },
+  {
+   "seed": "22a98e84649e4420",
+   "same_as_round_1": true,
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 77,
+    "failed": 2,
+    "failures": {
+     "review.manual_check": "differs from the spec",
+     "musickit.apple_window_problems": "spec contradicts the judge"
+    }
+   }
+  },
+  {
+   "seed": "3f29906d22e29377",
+   "same_as_round_1": false,
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 77,
+    "failed": 2,
+    "failures": {
+     "review.manual_check": "differs from the spec",
+     "musickit.apple_window_problems": "spec contradicts the judge"
+    }
+   }
+  }
+ ],
+ "pictures": {
+  "landing-desktop": {
+   "round_1": {
+    "content": 0.89,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.94,
+    "colour": 1.0
+   }
+  },
+  "landing-tablet": {
+   "round_1": {
+    "content": 0.9,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.95,
+    "colour": 1.0
+   }
+  },
+  "landing-phone": {
+   "round_1": {
+    "content": 0.84,
+    "colour": 0.97
+   },
+   "round_2": {
+    "content": 0.91,
+    "colour": 0.97
+   }
+  },
+  "journal-desktop": {
+   "round_1": {
+    "content": 0.52,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.99,
+    "colour": 1.0
+   }
+  },
+  "journal-tablet": {
+   "round_1": {
+    "content": 0.61,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.95,
+    "colour": 1.0
+   }
+  },
+  "journal-phone": {
+   "round_1": {
+    "content": 0.31,
+    "colour": 0.86
+   },
+   "round_2": {
+    "content": 0.86,
+    "colour": 1.0
+   }
+  },
+  "journal-night-desktop": {
+   "round_1": {
+    "content": 0.44,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.98,
+    "colour": 1.0
+   }
+  },
+  "journal-night-tablet": {
+   "round_1": {
+    "content": 0.51,
+    "colour": 0.99
+   },
+   "round_2": {
+    "content": 0.92,
+    "colour": 1.0
+   }
+  },
+  "journal-night-phone": {
+   "round_1": {
+    "content": 0.29,
+    "colour": 0.93
+   },
+   "round_2": {
+    "content": 0.84,
+    "colour": 1.0
+   }
+  },
+  "review-desktop": {
+   "round_1": {
+    "content": 0.46,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.9,
+    "colour": 1.0
+   }
+  },
+  "review-tablet": {
+   "round_1": {
+    "content": 0.51,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.86,
+    "colour": 1.0
+   }
+  },
+  "review-phone": {
+   "round_1": {
+    "content": 0.43,
+    "colour": 0.87
+   },
+   "round_2": {
+    "content": 0.9,
+    "colour": 1.0
+   }
+  },
+  "connections-desktop": {
+   "round_1": {
+    "content": 0.63,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.98,
+    "colour": 1.0
+   }
+  },
+  "connections-tablet": {
+   "round_1": {
+    "content": 0.65,
+    "colour": 1.0
+   },
+   "round_2": {
+    "content": 0.93,
+    "colour": 1.0
+   }
+  },
+  "connections-phone": {
+   "round_1": {
+    "content": 0.58,
+    "colour": 0.86
+   },
+   "round_2": {
+    "content": 0.97,
+    "colour": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "note": "Not part of the 79 checks. middle: who held the database between two runs of the original.",
+ "runs": [
+  [
+   {
+    "middle": "original",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "passed",
+    "detail": "",
+    "seconds": 41.0
+   },
+   {
+    "middle": "original",
+    "scenario": "sends-and-renews-credentials",
+    "status": "passed",
+    "detail": "",
+    "seconds": 20.4
+   },
+   {
+    "middle": "original",
+    "scenario": "lost-reply-local",
+    "status": "passed",
+    "detail": "",
+    "seconds": 71.9
+   },
+   {
+    "middle": "original",
+    "scenario": "lost-reply-with-history",
+    "status": "passed",
+    "detail": "",
+    "seconds": 72.0
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "failed",
+    "detail": "the queue sent []",
+    "seconds": 40.9
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "sends-and-renews-credentials",
+    "status": "failed",
+    "detail": "both known",
+    "seconds": 20.4
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "lost-reply-local",
+    "status": "failed",
+    "detail": "labelled Estimated play",
+    "seconds": 72.0
+   },
+   {
+    "middle": "candidate",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "passed",
+    "detail": "",
+    "seconds": 40.9
+   },
+   {
+    "middle": "candidate",
+    "scenario": "sends-and-renews-credentials",
+    "status": "passed",
+    "detail": "",
+    "seconds": 20.0
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-local",
+    "status": "failed",
+    "detail": "check went to /?notice=sync",
+    "seconds": 41.5
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-with-history",
+    "status": "failed",
+    "detail": "check went to /?notice=sync",
+    "seconds": 41.5
+   }
+  ],
+  [
+   {
+    "middle": "original",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "passed",
+    "detail": "",
+    "seconds": 40.9
+   },
+   {
+    "middle": "original",
+    "scenario": "sends-and-renews-credentials",
+    "status": "passed",
+    "detail": "",
+    "seconds": 20.3
+   },
+   {
+    "middle": "original",
+    "scenario": "lost-reply-local",
+    "status": "passed",
+    "detail": "",
+    "seconds": 71.8
+   },
+   {
+    "middle": "original",
+    "scenario": "lost-reply-with-history",
+    "status": "passed",
+    "detail": "",
+    "seconds": 71.8
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "failed",
+    "detail": "the queue sent []",
+    "seconds": 40.8
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "sends-and-renews-credentials",
+    "status": "failed",
+    "detail": "both known",
+    "seconds": 20.2
+   },
+   {
+    "middle": "sabotage",
+    "scenario": "lost-reply-local",
+    "status": "failed",
+    "detail": "labelled Estimated play",
+    "seconds": 71.8
+   },
+   {
+    "middle": "candidate",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "passed",
+    "detail": "",
+    "seconds": 40.9
+   },
+   {
+    "middle": "candidate",
+    "scenario": "sends-and-renews-credentials",
+    "status": "passed",
+    "detail": "",
+    "seconds": 19.9
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-local",
+    "status": "failed",
+    "detail": "check went to /?notice=sync",
+    "seconds": 41.4
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-with-history",
+    "status": "failed",
+    "detail": "check went to /?notice=sync",
+    "seconds": 41.4
+   }
+  ]
+ ],
+ "diagnostic": {
+  "note": "Not a result. The candidate again, with one line of the probe changed so that 'Sync now' may also return to /?notice=sync.",
+  "results": [
+   {
+    "middle": "candidate",
+    "scenario": "keeps-queue-and-dismissal",
+    "status": "passed",
+    "detail": "",
+    "seconds": 40.8
+   },
+   {
+    "middle": "candidate",
+    "scenario": "sends-and-renews-credentials",
+    "status": "passed",
+    "detail": "",
+    "seconds": 19.9
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-local",
+    "status": "passed",
+    "detail": "",
+    "seconds": 71.8
+   },
+   {
+    "middle": "candidate",
+    "scenario": "lost-reply-with-history",
+    "status": "passed",
+    "detail": "",
+    "seconds": 71.8
+   }
+  ]
+ }
+}
