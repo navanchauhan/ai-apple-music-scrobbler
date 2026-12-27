@@ -6,7 +6,7 @@ It never contacts Apple Music, Last.fm or WorkOS, uses no real account, and chan
 
 ## Run it
 
-On a Mac with Python 3.12 or later, Go 1.26.4, git and Chrome (about 6 minutes):
+On a Mac with Python 3.12 or later, Go 1.26.4, git and Chrome (about 6 minutes; use one that is not small or busy, see the results):
 
 ```sh
 git clone --branch charter/needle-recovery https://github.com/navanchauhan/ai-apple-music-scrobbler needle-recovery
@@ -69,11 +69,27 @@ So keep a copy of this branch somewhere other than GitHub. `git bundle create ne
 
 - `verdict` says whether every step that ran passed. `complete` is true only for a full run on macOS; `left_out` lists what was missing.
 - **A receipt is a statement, not proof.** It is not signed. Trust it as far as you trust whoever ran it, or run the drill yourself.
-- The separation step finds copied text. It cannot tell whether a builder had seen the original.
+- The separation step finds copied text. It cannot tell whether a builder had seen the original, or whether code was translated. Its limit of 30 tokens was chosen after looking at every shorter match in the Python rebuild: the published colours, a standard library call, and the usual line that recognises an iPad, which is the longest at 28. Receipts show the longest match, so that a person can judge it.
 
-## Receipts
+## Results on 27 December 2026
 
-Being collected; see [receipts](receipts).
+| Machine | The rebuild | The whole drill |
+| --- | --- | --- |
+| This project's Mac, 12 processors, from a fresh public clone | 79 of 79, twice | **Passed, complete** ([receipt](receipts/mac.json)) |
+| GitHub, Linux on x86-64 | 78 of 78, twice; pictures not judged | Passed, apart from pictures ([receipt](receipts/github-linux-x86-64.json)) |
+| GitHub, Linux on ARM | 78 of 78, twice; pictures not judged | Passed, apart from pictures ([receipt](receipts/github-linux-arm64.json)) |
+| GitHub, a small Mac, 3 processors | 79 of 79, twice | **Failed on two steps** ([receipt](receipts/github-mac-FAILED.json)) |
+
+The three GitHub results are from [one run](https://github.com/navanchauhan/ai-apple-music-scrobbler/actions/runs/52174981140). The original passed everywhere, and its program came out byte for byte the same on both Macs.
+
+### The two failures on the small Mac
+
+Nothing was relaxed or repeated to hide them.
+
+1. **The rebuild asked Apple less often than its setting.** At 5 requests a second it left 0.32 seconds between them; up to 0.28 is allowed, and the original kept 0.20. The likely cause is that it counts each pause from the moment it wakes up, so delays add up on a slow machine. It errs on the slow side: it never asked too often, and the waits after a limit were right.
+2. **The round 2 rebuild failed one check more than expected:** the 14 days it asks Last.fm for. The check wants exactly 14 days between two times. That program reads the clock twice, so now and then a second passes in between. Round 3 reads it the same way, so **it may also fail this check on rare occasions**, though it has not so far.
+
+For a builder: count pauses from the planned time, not from waking up, and take the time once for each request to Last.fm.
 
 ## Problems found, and what was done
 
@@ -92,7 +108,7 @@ The spec, the judge and its 79 checks are unchanged.
 
 ## Still missing
 
-- **Someone else.** One agent wrote the spec, the judge and this drill. An outside machine is not an outside person: a verifier should choose their own checks and sign the result with their own key.
+- **Someone else.** Charter also accepted this program ([receipt](../.evidence/round-3/candidate-receipt.json)), and the Charter version it used is public now, but that receipt is not signed either. One agent wrote the spec, the judge and this drill. An outside machine is not an outside person: a verifier should choose their own checks and sign the result with their own key.
 - **Real services.** Only a trial with real accounts can show that Apple Music, Last.fm and WorkOS agree. That needs Navan.
 - **Another language,** and a rebuild from version 3 of the spec without feedback in between. The Python one took three rounds.
 - Safari on iPhone and iPad, heavy use, and the longest wait after repeated limits, about 16 minutes.

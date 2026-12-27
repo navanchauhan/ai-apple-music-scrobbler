@@ -1,0 +1,230 @@
+{
+ "receipt": "needle/recovery-drill/v1",
+ "verdict": "passed",
+ "complete": false,
+ "left_out": [
+  "pictures, which need macOS"
+ ],
+ "finished": "2026-12-27T21:43:48+00:00",
+ "machine": {
+  "system": "Linux",
+  "release": "7.0.0-1020-azure",
+  "processor": "x86_64",
+  "cpus": 4,
+  "python": "3.13.18"
+ },
+ "run_by": {
+  "GITHUB_REPOSITORY": "navanchauhan/ai-apple-music-scrobbler",
+  "GITHUB_SHA": "cfeff05b69a115dd73cfbf9ef3a6b732318367ad",
+  "GITHUB_RUN_ID": "52174981140",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "RUNNER_ENVIRONMENT": "github-hosted",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1"
+ },
+ "drill": "ae9cdc748ebb991dfbb895153ef7342818108f774fd0edf694d93de533bc804a",
+ "pins": "e537e590e54114b3dbd77521420a9d2cc34f2a50667cc6ba59eac23b2312b7ad",
+ "steps": [
+  {
+   "step": "packages match their digests",
+   "passed": true,
+   "seconds": 0.0,
+   "needle-spec.tar.gz": {
+    "sha256": "2582a4c6696dfb6915830c9b53dff34b0dbcdbbf309f6f35f159b17f90e51294",
+    "files": 42
+   },
+   "needle-judge.tar.gz": {
+    "sha256": "835bfe04c6febc2f35294bc469be4451afa365ad57ad687f2f8fbcc57b15d55a",
+    "files": 59
+   }
+  },
+  {
+   "step": "fresh clone has the pinned commits",
+   "passed": true,
+   "seconds": 0.4,
+   "commits": {
+    "original": "96ff7e354f501ce2193c995de174189c2f3cfc1a",
+    "spec": "821c8617eda7feb46398e42feaac72f44b984ffd",
+    "candidate": "f17bdbab7d4afca657536ffccde82b2cf0921a2e"
+   }
+  },
+  {
+   "step": "program under test",
+   "passed": true,
+   "seconds": 0.1,
+   "archive": "ecc2337a9dbd96447554e467d242fb5946977bfeff8736f52d177a295a6c8512",
+   "files": 31,
+   "shares_history_with_original": false
+  },
+  {
+   "step": "tools from fixed digests",
+   "passed": true,
+   "seconds": 16.0,
+   "python": "3.13.18",
+   "judge_hidden_from_program": true,
+   "browser": "Chrome 158.0.8127.88",
+   "network": "none: only this machine can be reached",
+   "locks": {
+    "judge": "f64eb45bd5d3693bd659e8e4fd29318700463c871b737154b0190458b8d4fe88",
+    "program": "e678df12fdf5484ab7446003ff1b7fe5d54000af92a1c536a0aa49c15fe645cf"
+   }
+  },
+  {
+   "step": "no text of the original or the judge in the program",
+   "passed": true,
+   "seconds": 2.0,
+   "runs_of_30_tokens_or_more": 0,
+   "longest_run": 28,
+   "for_example": [
+    "program/kit.js: | iPod / . test ( navigator . userAgent ) | | ( navigator . platform = = = & & navigator . maxTouchPoints > 1 ) ;  (also in public/music.js)"
+   ],
+   "could_not_read": [],
+   "compared_with": [
+    "judge",
+    "original"
+   ]
+  },
+  {
+   "step": "candidate passes every check",
+   "passed": true,
+   "seconds": 47.2,
+   "seed": "49d72545c5b08715",
+   "checks_passed": 78,
+   "not_judged_here": [
+    "visual.looks_like_the_reference"
+   ]
+  },
+  {
+   "step": "candidate passes again, with new data",
+   "passed": true,
+   "seconds": 45.5,
+   "seed": "74be9b8af45dee0c",
+   "checks_passed": 78,
+   "not_judged_here": [
+    "visual.looks_like_the_reference"
+   ]
+  },
+  {
+   "step": "hollow program is refused",
+   "passed": true,
+   "seconds": 61.9,
+   "seed": "be6ffe4e8d4806b2",
+   "checks_passed": 1,
+   "accepted": [
+    "storage.another_secret_cannot_read_it"
+   ]
+  },
+  {
+   "step": "packages follow from the public commit",
+   "passed": true,
+   "seconds": 0.4,
+   "same_contents": true,
+   "same_compressed_bytes": true
+  },
+  {
+   "step": "damaged archives are refused",
+   "passed": true,
+   "seconds": 0.0,
+   "refused": [
+    "one changed bit",
+    "path leading out",
+    "absolute path",
+    "link",
+    "repeated name",
+    "file outside program/"
+   ]
+  },
+  {
+   "step": "known-bad program is refused for its two faults",
+   "passed": true,
+   "seconds": 41.5,
+   "seed": "5284c02fbbc491b9",
+   "checks_passed": 76,
+   "failures": [
+    "musickit.apple_window_problems",
+    "review.manual_check",
+    "visual.looks_like_the_reference"
+   ]
+  },
+  {
+   "step": "original builds from its pinned source",
+   "passed": true,
+   "seconds": 22.3,
+   "go": "go1.26.4",
+   "as_pinned": true,
+   "binary": "a5c235a3edafeb08d77a3ca2dbd050710a946ce1210e16137e5a77d9466496e9"
+  },
+  {
+   "step": "original passes every check",
+   "passed": true,
+   "seconds": 31.4,
+   "seed": "103ea9f14c501500",
+   "checks_passed": 78,
+   "not_judged_here": [
+    "visual.looks_like_the_reference"
+   ]
+  },
+  {
+   "step": "database goes to the program and back, first time",
+   "passed": true,
+   "seconds": 92.1,
+   "scenarios_passed": {
+    "through_the_original": 4,
+    "through_the_candidate": 4
+   },
+   "damaged_files_noticed": 4
+  },
+  {
+   "step": "database goes to the program and back, second time",
+   "passed": true,
+   "seconds": 92.1,
+   "scenarios_passed": {
+    "through_the_original": 4,
+    "through_the_candidate": 4
+   },
+   "damaged_files_noticed": 4
+  },
+  {
+   "step": "shared pace towards Apple",
+   "passed": true,
+   "seconds": 167.0,
+   "seconds_measured": {
+    "original": {
+     "spacing_before": 0.2,
+     "first_wait": 30.02,
+     "spacing_after_limit": 0.4,
+     "spacing_after_good_minute": 0.2,
+     "second_wait": 30.03
+    },
+    "candidate": {
+     "spacing_before": 0.2,
+     "first_wait": 30.19,
+     "spacing_after_limit": 0.4,
+     "spacing_after_good_minute": 0.2,
+     "second_wait": 30.16
+    },
+    "known-bad": {
+     "spacing_before": 0.2,
+     "first_wait": 30.01,
+     "spacing_after_limit": 0.2,
+     "spacing_after_good_minute": 0.2,
+     "second_wait": 60.06
+    }
+   },
+   "known_bad_refused_for": [
+    "spacing_after_limit",
+    "second_wait"
+   ]
+  },
+  {
+   "step": "nothing changed the program",
+   "passed": true,
+   "seconds": 0.0
+  }
+ ],
+ "not_shown": [
+  "Real Apple Music, Last.fm or WorkOS",
+  "That the original may be deleted",
+  "Who ran this: the receipt is not signed"
+ ]
+}
