@@ -1,0 +1,1 @@
+let box=document.getElementById('live');async function refresh(){if(document.hidden)return;try{let r=await fetch('/api/playing');box.innerHTML=r.status===200?await r.text():''}catch(e){box.innerHTML=''}}refresh();setInterval(refresh,5000);document.addEventListener('visibilitychange',refresh)
