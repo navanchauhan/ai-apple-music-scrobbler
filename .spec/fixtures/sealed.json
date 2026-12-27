@@ -1,0 +1,21 @@
+{
+ "about": "A worked example of the encryption in storage.md. The key and values are invented and protect nothing.",
+ "SECRET": "ZXhhbXBsZSBrZXkgZm9yIHRoZSBOZWVkbGUgc3BlYyE=",
+ "listener": "example_listener",
+ "values": [
+  {
+   "field": "Apple",
+   "plain": "example-apple-token",
+   "additional_data": "example_listener/apple",
+   "nonce_hex": "000102030405060708090a0b",
+   "stored": "AAECAwQFBgcICQoLjtd2Z-yik2cn9Gj44CE8AtxYQStKGj6fZAhtB7dY10DCl50"
+  },
+  {
+   "field": "Last",
+   "plain": "example-lastfm-session",
+   "additional_data": "example_listener/last",
+   "nonce_hex": "000102030405060708090a0b",
+   "stored": "AAECAwQFBgcICQoLjtd2Z-yik2cq5Wvg42FlHtJOXBA6euayHr6Y5ZDbL5ltjvu-K6A"
+  }
+ ]
+}

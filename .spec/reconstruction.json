@@ -1,0 +1,74 @@
+{
+ "charter": "charter/reconstruction/v0",
+ "id": "needle",
+ "given": [
+  ".humans/**",
+  ".spec/README.md",
+  ".spec/copy.md",
+  ".spec/coverage.md",
+  ".spec/examples.json",
+  ".spec/fixtures/**",
+  ".spec/gaps.md",
+  ".spec/http.md",
+  ".spec/listening.md",
+  ".spec/operations.md",
+  ".spec/pages.md",
+  ".spec/providers.md",
+  ".spec/reconstruct.md",
+  ".spec/resources/**",
+  ".spec/snapshots/**",
+  ".spec/storage.md",
+  ".spec/visual.md"
+ ],
+ "withheld": [
+  ".judge/**",
+  ".spec/reconstruction.json",
+  ".spec/spec.json"
+ ],
+ "reference": [
+  "auth.go", "budget.go", "history_test.go", "main.go", "needle_test.go", "observations.go", "observations_test.go",
+  "playing.go", "playing_test.go", "providers.go", "publish_test.go", "sync.go", "web.go", "go.mod", "go.sum",
+  "deploy/**", "templates/**", "public/journal.css", "public/music.js", "public/playing.js", "public/style.css", "public/theme.css"
+ ],
+ "interface": {
+  "api": [
+   "An executable, program/run, that serves HTTP in the foreground until SIGTERM, configured as in .spec/operations.md.",
+   "The addresses, forms, cookies and headers in .spec/http.md.",
+   "The requests to Apple Music, Last.fm and WorkOS in .spec/providers.md, through HTTPS_PROXY when set."
+  ],
+  "data": ["One SQLite file with encrypted credentials, exactly as in .spec/storage.md."],
+  "ui": ["The pages in .spec/pages.md, with the wording in .spec/copy.md and the appearance in .spec/visual.md."],
+  "errors": [
+   "Notices and stored problems with the wording in .spec/copy.md.",
+   "Status codes in .spec/http.md, and a non-zero exit code for unusable settings."
+  ]
+ },
+ "visual_evidence": [
+  {"file": ".spec/snapshots/landing-desktop.png", "shows": "Landing page at 1280 by 900. Also -tablet and -phone."},
+  {"file": ".spec/snapshots/journal-desktop.png", "shows": "Listening journal with a record playing, for the made-up listener. Also -tablet and -phone."},
+  {"file": ".spec/snapshots/journal-night-desktop.png", "shows": "The same in night mode. Also -tablet and -phone."},
+  {"file": ".spec/snapshots/review-desktop.png", "shows": "Review history with a stored comparison. Also -tablet and -phone."},
+  {"file": ".spec/snapshots/connections-desktop.png", "shows": "Connections with both accounts connected. Also -tablet and -phone."}
+ ],
+ "compatibility": [
+  "Databases written by the original open unchanged, and stay readable by it.",
+  "Page addresses, form fields and the return addresses registered with WorkOS and Last.fm stay the same.",
+  "The same settings work."
+ ],
+ "migrations": [
+  "Plays labelled Experiment in old records become dismissed manual reviews when read.",
+  "Fields missing from old records count as empty, zero or false."
+ ],
+ "non_goals": [
+  "The original's language, structure, libraries, markup and tests.",
+  "Existing sessions: people may have to sign in once more.",
+  "The real song names in the original's demo.",
+  "Deploying, publishing, or replacing the original."
+ ],
+ "open_decisions": [
+  "Language, structure, libraries and packaging.",
+  "Names and formats of cookies, and addresses of styles, scripts and fonts.",
+  "Everything marked optional in .spec/gaps.md, noted in program/NOTES.md.",
+  "Which invented tracks the demo shows."
+ ]
+}

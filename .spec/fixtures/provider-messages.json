@@ -1,0 +1,233 @@
+{
+ "about": "Invented messages in the shape the services use. Values in capitals stand for secrets.",
+ "apple_history": {
+  "request": {
+   "method": "GET",
+   "url": "https://api.music.apple.com/v1/me/recent/played/tracks?types=songs&limit=30",
+   "headers": {
+    "Authorization": "Bearer DEVELOPER.JWT.SIGNATURE",
+    "Music-User-Token": "USER_TOKEN"
+   }
+  },
+  "reply": {
+   "next": "/v1/me/recent/played/tracks?offset=30",
+   "data": [
+    {
+     "id": "9000000001",
+     "type": "songs",
+     "attributes": {
+      "name": "Paper Lantern Parade",
+      "artistName": "The Harbour Clocks",
+      "albumName": "Slow Ferries",
+      "durationInMillis": 201499,
+      "artwork": {
+       "width": 3000,
+       "height": 3000,
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/example/{w}x{h}bb.jpg"
+      }
+     }
+    },
+    {
+     "id": "9000000002",
+     "type": "songs",
+     "attributes": {
+      "name": "Velvet Kettle",
+      "artistName": "Juniper & Rust",
+      "albumName": "Kitchen Weather",
+      "durationInMillis": 202000,
+      "artwork": {
+       "width": 3000,
+       "height": 3000,
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/example/{w}x{h}bb.jpg"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "apple_developer_token": {
+  "header": {
+   "alg": "ES256",
+   "kid": "KEY_ID"
+  },
+  "claims": {
+   "iss": "TEAM_ID",
+   "iat": 1773489600,
+   "exp": 1773493200
+  },
+  "claims_added_for_the_browser": {
+   "origin": [
+    "https://music.example.com"
+   ]
+  }
+ },
+ "lastfm_signature": {
+  "parameters": {
+   "method": "auth.getSession",
+   "token": "xyz",
+   "api_key": "KEY"
+  },
+  "shared_secret": "SECRET",
+  "signed_text": "api_keyKEYmethodauth.getSessiontokenxyzSECRET",
+  "api_sig": "263402d6f1251020189b75db2b203144",
+  "note": "format=json is sent but not signed"
+ },
+ "lastfm_get_session_reply": {
+  "session": {
+   "name": "paper_listener",
+   "key": "SESSION_KEY",
+   "subscriber": 0
+  }
+ },
+ "lastfm_recent_tracks_reply": {
+  "recenttracks": {
+   "track": [
+    {
+     "name": "Marble Static",
+     "artist": {
+      "#text": "The Harbour Clocks",
+      "mbid": ""
+     },
+     "album": {
+      "#text": "Slow Ferries"
+     },
+     "image": [
+      {
+       "size": "small",
+       "#text": "https://lastfm.freetls.fastly.net/i/u/34s/example.png"
+      },
+      {
+       "size": "extralarge",
+       "#text": "https://lastfm.freetls.fastly.net/i/u/300x300/example.png"
+      }
+     ],
+     "@attr": {
+      "nowplaying": "true"
+     }
+    },
+    {
+     "name": "Paper Lantern Parade",
+     "artist": {
+      "#text": "The Harbour Clocks",
+      "mbid": ""
+     },
+     "album": {
+      "#text": "Slow Ferries"
+     },
+     "image": [],
+     "date": {
+      "uts": "1773489340",
+      "#text": "14 Mar 2026, 11:55"
+     }
+    }
+   ],
+   "@attr": {
+    "user": "paper_listener",
+    "page": "1",
+    "perPage": "200",
+    "totalPages": "1",
+    "total": "1"
+   }
+  }
+ },
+ "lastfm_scrobble_form": {
+  "method": "track.scrobble",
+  "sk": "SESSION_KEY",
+  "artist[0]": "The Harbour Clocks",
+  "track[0]": "Paper Lantern Parade",
+  "album[0]": "Slow Ferries",
+  "duration[0]": "201",
+  "timestamp[0]": "1773489340",
+  "artist[1]": "Opal Quarry",
+  "track[1]": "Viaduct Lights",
+  "duration[1]": "208",
+  "timestamp[1]": "1773489560",
+  "api_key": "KEY",
+  "api_sig": "SIGNATURE",
+  "format": "json"
+ },
+ "lastfm_scrobble_reply_several": {
+  "scrobbles": {
+   "@attr": {
+    "accepted": 1,
+    "ignored": 1
+   },
+   "scrobble": [
+    {
+     "ignoredMessage": {
+      "code": "0",
+      "#text": ""
+     }
+    },
+    {
+     "ignoredMessage": {
+      "code": "1",
+      "#text": "Artist was ignored"
+     }
+    }
+   ]
+  }
+ },
+ "lastfm_scrobble_reply_single": {
+  "scrobbles": {
+   "@attr": {
+    "accepted": 1,
+    "ignored": 0
+   },
+   "scrobble": {
+    "ignoredMessage": {
+     "code": "0",
+     "#text": ""
+    }
+   }
+  }
+ },
+ "lastfm_now_playing_reply": {
+  "nowplaying": {
+   "ignoredMessage": {
+    "code": "0",
+    "#text": ""
+   }
+  }
+ },
+ "lastfm_errors": {
+  "permission_gone": {
+   "status": 403,
+   "body": {
+    "error": 9,
+    "message": "Invalid session key"
+   }
+  },
+  "history_needs_a_paid_key": {
+   "status": 403,
+   "body": {
+    "error": 33,
+    "message": "Example wording"
+   }
+  },
+  "too_many_requests": {
+   "status": 429,
+   "body": {
+    "error": 29,
+    "message": "Example wording"
+   }
+  }
+ },
+ "workos_exchange": {
+  "request": {
+   "client_id": "CLIENT_ID",
+   "client_secret": "API_KEY",
+   "grant_type": "authorization_code",
+   "code": "CODE"
+  },
+  "reply": {
+   "user": {
+    "id": "user_example"
+   },
+   "access_token": "e30.eyJzaWQiOiJzZXNzaW9uX2V4YW1wbGUifQ.signature"
+  },
+  "middle_part_of_access_token": {
+   "sid": "session_example"
+  }
+ }
+}
