@@ -1,0 +1,47 @@
+{
+ "repository": "https://github.com/navanchauhan/ai-apple-music-scrobbler",
+ "original": "96ff7e354f501ce2193c995de174189c2f3cfc1a",
+ "spec": "821c8617eda7feb46398e42feaac72f44b984ffd",
+ "candidate": "f17bdbab7d4afca657536ffccde82b2cf0921a2e",
+ "packages": {
+  "needle-spec.tar.gz": {
+   "sha256": "2582a4c6696dfb6915830c9b53dff34b0dbcdbbf309f6f35f159b17f90e51294",
+   "contents_sha256": "3a4432072ab92eb9373f7caf179c8daca889202198f703dbbdab7daca82ead2c",
+   "files": 42
+  },
+  "needle-judge.tar.gz": {
+   "sha256": "835bfe04c6febc2f35294bc469be4451afa365ad57ad687f2f8fbcc57b15d55a",
+   "contents_sha256": "2d005d2c3fca76159beb9cff0ed860da8df897c641d8bddf1284927f25c93616",
+   "files": 59
+  }
+ },
+ "candidate_archive": {
+  "path": "round-3.tar.gz",
+  "sha256": "ecc2337a9dbd96447554e467d242fb5946977bfeff8736f52d177a295a6c8512",
+  "files": 31
+ },
+ "known_bad": {
+  "path": "round-2/round-2.tar.gz",
+  "sha256": "1a7e7a4cb1f493852d854353c61248c250f32acf34dd5aa44e75b0da24ecb44b",
+  "files": 30,
+  "must_fail": [
+   "musickit.apple_window_problems",
+   "review.manual_check"
+  ]
+ },
+ "probes": {
+  "switchback.py": {
+   "path": ".evidence/spec-3/probes/switchback.py",
+   "sha256": "0f1ef117d3bc4f6cb8cbc70acbb889cc7b179a741af8c51c6aead3a7c05c590b"
+  },
+  "pace.py": {
+   "path": ".evidence/spec-3/probes/pace.py",
+   "sha256": "8ab04c02cec8cbed30a36a6fc2c2a3e3e2d500f7faf9109d253dea0e2173b4a6"
+  }
+ },
+ "checks": 79,
+ "go": "1.26.4",
+ "hollow_may_pass": [
+  "storage.another_secret_cannot_read_it"
+ ]
+}

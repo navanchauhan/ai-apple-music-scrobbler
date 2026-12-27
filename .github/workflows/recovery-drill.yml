@@ -1,0 +1,42 @@
+# Rehearses the recovery on machines that nobody prepared. It only reads this public repository: no secrets, no deployment, nothing is published.
+name: Recovery drill
+on:
+  push:
+    branches: [charter/needle-recovery]
+    paths: ['.recovery/**', '.github/workflows/recovery-drill.yml', '!.recovery/README.md', '!.recovery/receipts/**']
+permissions:
+  contents: read
+concurrency:
+  group: recovery-drill
+  cancel-in-progress: true
+jobs:
+  drill:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - if: runner.os == 'macOS'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.4'
+          cache: false
+      - if: runner.os == 'Linux'
+        run: .recovery/linux.sh
+      - run: python3 .recovery/drill.py run --work "$RUNNER_TEMP/drill" --jobs 4
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: receipt-${{ matrix.machine }}
+          path: |
+            ${{ runner.temp }}/drill/receipt.json
+            ${{ runner.temp }}/drill/logs/*.json
+            ${{ runner.temp }}/drill/logs/*.txt
