@@ -31,3 +31,14 @@ In the exported package, `reconstruction.json` sums up the promises, the interfa
 - Times are whole Unix seconds. "Now" is the server's clock.
 - A *listener* is a signed-in person. A *play* is one occurrence of a track in Apple's list, so the same track can be several plays.
 - Everything was observed on commit `96ff7e354f501ce2193c995de174189c2f3cfc1a` of the original.
+
+## Versions
+
+**2 (26 December 2026).** The first reconstruction showed where version 1 was silent, unclear or wrong. Every addition was observed on the same original. No requirement was removed or loosened, and no names were added.
+
+- Said for the first time: how soon to check after connecting or resuming (DET-3), who is named in the rail's footer, how long intervals are worded (JRN-1), when Apple's library may announce itself, that "newest first" means by play time (JRN-2), the font family names (VIS-7), and that `program/` must stand alone.
+- Corrected: the position of the name and the navigation in the rail.
+- Spelled out from the snapshots: column widths, header height, table type, row heights and the record (VIS-2 to VIS-5, VIS-8), two links, and an example for `return`.
+- New oddity in [gaps.md](gaps.md), optional: dismissing while paused.
+
+**1 (26 December 2026).** First version, observed on the original at the commit above.

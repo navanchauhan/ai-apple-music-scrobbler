@@ -12,7 +12,7 @@ You have `.humans/` and `.spec/` and nothing else. Build Needle in the language 
 
 ## What to deliver
 
-Everything under `program/`; leave `.humans/` and `.spec/` unchanged.
+Everything under `program/`. It must run when that is the only folder delivered, so copy into it the wording, fonts and demo data it needs. Leave `.humans/` and `.spec/` unchanged.
 
 - `program/run`: an executable that runs the server in the foreground, from any working directory, using the settings in [operations.md](operations.md). It must not download anything when it runs, and must pass on `SIGTERM`.
 - Your source and your own tests.

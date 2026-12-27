@@ -1,6 +1,6 @@
 # Pages
 
-Shared by every page: a side rail with the name *Needle* (links home), a navigation list labelled "Contents", and a footer with the day or night switch. The main part has exactly one top-level heading. Titles are `Needle · ` followed by "Listening journal", "Connections", "Review history" or "Apple Music to Last.fm".
+Shared by every page: a side rail with the name *Needle* (links home), a navigation list labelled "Contents", and a footer with the day or night switch. Once Last.fm is connected, the footer shows `@name` on every view. Signed in, it also offers "Sign out". The main part has exactly one top-level heading. Titles are `Needle · ` followed by "Listening journal", "Connections", "Review history" or "Apple Music to Last.fm".
 
 - **[UI-1]** Pages must declare English, mark the current page in the navigation for assistive technology, and give every control a name.
 - **[UI-2]** Everything must be reachable by keyboard in reading order with a clearly visible focus.
@@ -29,8 +29,8 @@ Shared by every page: a side rail with the name *Needle* (links home), a navigat
 
 Shown at `/` when both accounts are connected. Otherwise Connections takes its place.
 
-- **[JRN-1]** Under the heading: "`N` scrobbles sent · Last checked `time` · Checks about every `interval`". The last part becomes "Paused" or "Offline". The interval is the current one from [DET-3](listening.md#watching), written "10 seconds" or "2 minutes".
-- **[JRN-2]** "Recent scrobbles" must list the plays Needle sent, newest first, from the last 30 kept.
+- **[JRN-1]** Under the heading: "`N` scrobbles sent · Last checked `time` · Checks about every `interval`". The last part becomes "Paused" or "Offline". The interval is the current one from [DET-3](listening.md#watching), written "10 seconds" or "2 minutes". From one minute up it is always in minutes; the longest is "60 minutes".
+- **[JRN-2]** "Recent scrobbles" must list the plays Needle sent, newest first, from the last 30 kept. Newest first means by play time, also when an older play is added later.
 - **[JRN-3]** Numbers have commas in thousands. Eight plays to a page, "Page 2 of 4", with "Previous" and "Next" links that keep the filter. A page number out of range or not a number becomes the nearest valid page.
 - **[JRN-4]** A filter field labelled "Filter tracks, artists and albums" must match text anywhere in the track, artist or album, ignoring case. With a filter there is a "Clear" link. No match shows "No tracks match your filter."
 - **[JRN-5]** "Pause syncing" and "Resume syncing" take each other's place. While paused or offline, "Sync now" must be disabled; while offline so is the pause button. See [DET-12](listening.md#watching).
@@ -59,7 +59,7 @@ Shown at `/` when both accounts are connected. Otherwise Connections takes its p
 
 ### Apple's sign-in window
 
-Needs scripts. The page loads `https://js-cdn.music.apple.com/musickit/v3/musickit.js`, waits for its `musickitloaded` event, and configures it with the developer token and an app named "Needle". The button is disabled until then. Messages are in [copy.md](copy.md#connecting-apple-music).
+Needs scripts. The page loads `https://js-cdn.music.apple.com/musickit/v3/musickit.js`, waits for its `musickitloaded` event, and configures it with the developer token and an app named "Needle". The button is disabled until then. The library may announce itself at any moment while it loads, or shortly after; the button must become usable either way. If the library cannot be loaded, say so at once. Messages are in [copy.md](copy.md#connecting-apple-music).
 
 - **[KIT-1]** "Connect" must call the library's `authorize()` directly from the click, so that browsers allow its window, and show "Finish signing in…". Meanwhile the button reads "Show Apple Music" and brings that window forward, and "Cancel connection" is offered.
 - **[KIT-2]** As soon as the library is authorized and has a user token, whether through the promise or its properties, the page must post it as `op=apple`. The library may expose the token before its promise settles, so watch both.

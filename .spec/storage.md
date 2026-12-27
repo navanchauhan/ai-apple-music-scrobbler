@@ -19,7 +19,7 @@ index next_check on listeners(due)
 | `Apple`, `Last` | text | Encrypted Apple user token and Last.fm session key; empty if not connected |
 | `Username` | text | Last.fm name |
 | `Checked` | time | Last check. 0 means check as soon as possible |
-| `Activity` | time | Last time a new play appeared |
+| `Activity` | time | Last time a new play appeared, or watching started again ([DET-3](listening.md#watching)) |
 | `LastPoll` | time | Last list used for watching; 0 after pausing |
 | `Total` | number | Scrobbles sent |
 | `Paused`, `PublishNowPlaying` | true/false | |

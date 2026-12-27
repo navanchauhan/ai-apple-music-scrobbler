@@ -1,0 +1,111 @@
+{
+  "base_commit": "",
+  "base_tree": "sha256:5506b009008bf48eaa873b1b265945d3f5a635cf085c1e33956ec3976500b24c",
+  "build": {},
+  "candidate_commit": "",
+  "candidate_tree": "sha256:241ee9a6b45456049d4dde26f66b54319722bd2bb4bcd46276ccb0f1f3ebc4e5",
+  "changed": {
+    "program/NOTES.md": "added",
+    "program/kit.js": "added",
+    "program/live.js": "added",
+    "program/model.py": "added",
+    "program/needle.py": "added",
+    "program/pages.py": "added",
+    "program/run": "added",
+    "program/services.py": "added",
+    "program/style.css": "added",
+    "program/test_http.py": "added",
+    "program/test_model.py": "added",
+    "program/test_services.py": "added"
+  },
+  "charter": "charter/receipt/v0",
+  "checks": [
+    {
+      "detail": "exit code 1",
+      "id": "public",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "auth",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "connect",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "detect",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "match",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "submit",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "review",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "failures",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "live",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "storage",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "operations",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "published",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "layout",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "musickit",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "visual",
+      "status": "failed"
+    }
+  ],
+  "claim": "sha256:bfc47e3607b5148c81244bb92868dc91387f0d6231dbd41161cfe75e2d38688c",
+  "claimed": "done",
+  "ignored": [],
+  "isolation": {
+    "extra_reads": [],
+    "mode": "local",
+    "note": "Fresh temporary copy per check and a reduced environment. Not isolated: checks can use the network and read or change any file this user can."
+  },
+  "oracle": {},
+  "order": "sha256:daefc09c5edd7aca314a6022adfb8883b2b9bb73ab321eaaede04500a3cbf5ff",
+  "verdict": "rejected",
+  "violations": []
+}

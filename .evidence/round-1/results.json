@@ -1,0 +1,223 @@
+{
+ "candidate": "sha256:53f043417f956b6048ceb3211397303fdfb663719849279a91b81b35008cb799",
+ "spec_package": "sha256:5272e4b82a33f42cad4da7aef37d7020ee507b359c1fcc95fe6058bd436d76ec",
+ "judge_package": "sha256:31d8a60931cd63f4fa0b1666624a7f295ed1a2dff52d97bdde3310a26c5e402b",
+ "skipped": 0,
+ "groups_in_run_1": {
+  "detect": {
+   "passed": 11,
+   "failed": 1
+  },
+  "visual": {
+   "passed": 0,
+   "failed": 1
+  },
+  "public": {
+   "passed": 3,
+   "failed": 2
+  },
+  "auth": {
+   "passed": 2,
+   "failed": 2
+  },
+  "connect": {
+   "passed": 2,
+   "failed": 2
+  },
+  "match": {
+   "passed": 7,
+   "failed": 0
+  },
+  "submit": {
+   "passed": 8,
+   "failed": 0
+  },
+  "review": {
+   "passed": 3,
+   "failed": 3
+  },
+  "failures": {
+   "passed": 7,
+   "failed": 0
+  },
+  "live": {
+   "passed": 4,
+   "failed": 0
+  },
+  "storage": {
+   "passed": 4,
+   "failed": 0
+  },
+  "operations": {
+   "passed": 3,
+   "failed": 1
+  },
+  "published": {
+   "passed": 2,
+   "failed": 0
+  },
+  "layout": {
+   "passed": 6,
+   "failed": 2
+  },
+  "musickit": {
+   "passed": 0,
+   "failed": 3
+  }
+ },
+ "runs": [
+  {
+   "seed": "ac378b6361569f3b",
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 62,
+    "failed": 17,
+    "failures": {
+     "detect.listening_from_start_to_scrobble": "spec omission",
+     "visual.looks_like_the_reference": "differs from the spec",
+     "public.demo_actions": "differs from the spec",
+     "public.edition": "differs from the spec",
+     "auth.sign_in_refused": "differs from the spec",
+     "auth.sessions_cannot_be_forged": "spec omission",
+     "connect.last_connection_refused": "differs from the spec",
+     "connect.apple_connection_refused": "differs from the spec",
+     "review.adding_missing_plays": "differs from the spec",
+     "review.manual_check": "differs from the spec",
+     "review.reviewing_without_history": "differs from the spec",
+     "operations.quieter_listeners_are_checked_less": "spec omission",
+     "layout.review_folds": "differs from the spec",
+     "layout.colour_and_type": "judge stricter than the spec",
+     "musickit.connect_with_apple": "spec omission",
+     "musickit.apple_window_problems": "spec omission",
+     "musickit.reconnect_with_apple": "spec omission"
+    }
+   }
+  },
+  {
+   "seed": "f7d37f3dbeffbca1",
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 61,
+    "failed": 18,
+    "failures": {
+     "detect.listening_from_start_to_scrobble": "spec omission",
+     "visual.looks_like_the_reference": "differs from the spec",
+     "public.demo_actions": "differs from the spec",
+     "public.edition": "differs from the spec",
+     "auth.sign_in_refused": "differs from the spec",
+     "auth.sessions_cannot_be_forged": "spec omission",
+     "connect.last_connection_refused": "differs from the spec",
+     "connect.apple_connection_refused": "differs from the spec",
+     "review.adding_missing_plays": "differs from the spec",
+     "review.manual_check": "differs from the spec",
+     "review.reviewing_without_history": "differs from the spec",
+     "operations.quieter_listeners_are_checked_less": "spec omission",
+     "layout.journal_table_folds": "spec omission, depends on the invented names",
+     "layout.review_folds": "differs from the spec",
+     "layout.colour_and_type": "judge stricter than the spec",
+     "musickit.connect_with_apple": "spec omission",
+     "musickit.apple_window_problems": "spec omission",
+     "musickit.reconnect_with_apple": "spec omission"
+    }
+   }
+  },
+  {
+   "seed": "22a98e84649e4420",
+   "original": {
+    "passed": 79,
+    "failed": 0
+   },
+   "candidate": {
+    "passed": 62,
+    "failed": 17,
+    "failures": {
+     "detect.listening_from_start_to_scrobble": "spec omission",
+     "visual.looks_like_the_reference": "differs from the spec",
+     "public.demo_actions": "differs from the spec",
+     "public.edition": "differs from the spec",
+     "auth.sign_in_refused": "differs from the spec",
+     "auth.sessions_cannot_be_forged": "spec omission",
+     "connect.last_connection_refused": "differs from the spec",
+     "connect.apple_connection_refused": "differs from the spec",
+     "review.adding_missing_plays": "differs from the spec",
+     "review.manual_check": "differs from the spec",
+     "review.reviewing_without_history": "differs from the spec",
+     "operations.quieter_listeners_are_checked_less": "spec omission",
+     "layout.review_folds": "differs from the spec",
+     "layout.colour_and_type": "judge stricter than the spec",
+     "musickit.connect_with_apple": "spec omission",
+     "musickit.apple_window_problems": "spec omission",
+     "musickit.reconnect_with_apple": "spec omission"
+    }
+   }
+  }
+ ],
+ "pictures": {
+  "landing-desktop": {
+   "content": 0.89,
+   "colour": 1.0
+  },
+  "landing-tablet": {
+   "content": 0.9,
+   "colour": 1.0
+  },
+  "landing-phone": {
+   "content": 0.84,
+   "colour": 0.97
+  },
+  "journal-desktop": {
+   "content": 0.52,
+   "colour": 1.0
+  },
+  "journal-tablet": {
+   "content": 0.61,
+   "colour": 1.0
+  },
+  "journal-phone": {
+   "content": 0.31,
+   "colour": 0.86
+  },
+  "journal-night-desktop": {
+   "content": 0.44,
+   "colour": 1.0
+  },
+  "journal-night-tablet": {
+   "content": 0.51,
+   "colour": 0.99
+  },
+  "journal-night-phone": {
+   "content": 0.29,
+   "colour": 0.93
+  },
+  "review-desktop": {
+   "content": 0.46,
+   "colour": 1.0
+  },
+  "review-tablet": {
+   "content": 0.51,
+   "colour": 1.0
+  },
+  "review-phone": {
+   "content": 0.43,
+   "colour": 0.87
+  },
+  "connections-desktop": {
+   "content": 0.63,
+   "colour": 1.0
+  },
+  "connections-tablet": {
+   "content": 0.65,
+   "colour": 1.0
+  },
+  "connections-phone": {
+   "content": 0.58,
+   "colour": 0.86
+  }
+ }
+}

@@ -27,7 +27,7 @@ A listener's actions, with the fields each needs. All of them redirect with `303
 
 | `op` | Fields | Goes to |
 | --- | --- | --- |
-| `theme` | `return`: the current query string | The same page. Works signed out |
+| `theme` | `return`: the current query string, without a leading `?` or a path, for example `view=review&scan=1` | The same page: `/demo` with `demo=1`, otherwise `/`, with that query. Works signed out |
 | `logout` | | WorkOS sign-out |
 | `last` | | Last.fm permission page |
 | `apple` | `token` | `/`, or `/?view=connections&notice=` one of `music-token`, `music-denied`, `music-history` |

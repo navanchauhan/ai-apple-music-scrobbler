@@ -1,0 +1,13 @@
+{
+ "original": "96ff7e354f501ce2193c995de174189c2f3cfc1a",
+ "needle-spec": {
+  "sha256": "5272e4b82a33f42cad4da7aef37d7020ee507b359c1fcc95fe6058bd436d76ec",
+  "bytes": 1935168,
+  "files": 42
+ },
+ "needle-judge": {
+  "sha256": "7529eb5f96f8008465a8b04dd4ad38474e837b55ea01bdd6eae394cc61735944",
+  "bytes": 1984191,
+  "files": 59
+ }
+}

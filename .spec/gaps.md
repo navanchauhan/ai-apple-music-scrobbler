@@ -21,7 +21,7 @@ What this spec does not know, does not check, or found odd. Do not fill these in
 - "History access changed…", and the 8-second "No Apple Music tab opened…" message.
 - That logs never contain listening data. The judge searches them for credentials only.
 - Tightness of the pictures: they allow small differences on purpose.
-- Data written by a reconstruction and then opened by the original. The judge checks the format, not the original's reading of it.
+- Data written by a reconstruction and then opened by the original. A separate trial does this; the ordinary checks look only at the format.
 
 ## Oddities worth a decision
 
@@ -37,6 +37,7 @@ Observed in the original and kept, unless marked optional.
 | Once a play without a time was a "Possible match", it stays one in later comparisons | Optional |
 | An empty list from Apple does not count as a check for "Polling gap" | Kept |
 | The name on the rail shows a thinner focus outline than other links | Optional; the 2px outline is better |
+| Dismissing held plays is refused with the `failed` notice while syncing is paused | Optional |
 | Folders of static files can be listed in the browser | Do not copy |
 | Reading `/?view=review` in the demo always shows a comparison, elsewhere only with `scan` | Kept |
 

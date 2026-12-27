@@ -68,12 +68,13 @@ The rail's footer links "Navan" to `https://web.navan.dev/`.
 
 - Local matching note, on every view when it applies: "Local matching only. Needle can check its own records, but plays from other scrobblers may be counted twice."
 - Filter placeholder: "Track, artist or album"
+- With nothing sent yet, "review your history" is a link to the review page.
 
 ## Connections
 
 - "Needle reads your Apple Music history and sends new plays to Last.fm."
 - **Now Playing on Last.fm**: "Show new tracks on your Last.fm profile as Needle detects them. Skipped songs may appear briefly. Apple can report plays late, so Needle skips updates after long gaps and when several tracks arrive together."
-- **Listening history**: "Use the same Apple Music account on each device and turn on *Use Listening History*. If a play is missing, review your recent tracks."
+- **Listening history**: "Use the same Apple Music account on each device and turn on *Use Listening History*. If a play is missing, review your recent tracks." The last four words are a link to the review page.
 - **Disconnect services**: checkbox "Clear Needle’s music data and credentials. Last.fm plays will remain.", button "Disconnect"
 - Without scripts: "Enable JavaScript to connect with Apple Music."
 
