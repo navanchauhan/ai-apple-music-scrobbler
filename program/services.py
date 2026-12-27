@@ -81,7 +81,14 @@ class App:
             with self.pace_lock:
                 t=time.monotonic()
                 if t<self.block:raise Error('rate')
-                time.sleep(max(0,self.next_apple-t));self.next_apple=time.monotonic()+self.apple_delay
+                # One shared monotonic deadline sequence. Wake-up lateness must not
+                # accumulate as a new delay on every request; missed slots are discarded.
+                deadline=max(t,self.next_apple)
+                while t<deadline:
+                    time.sleep(deadline-t)
+                    t=time.monotonic()
+                self.next_apple=deadline+self.apple_delay
+                if t>=self.next_apple:self.next_apple=t+self.apple_delay
             url='https://api.music.apple.com/v1/me/recent/played/tracks?types=songs&limit=30'+('&offset='+off if off else '')
             status,b,h=self.request(url,headers={'Authorization':'Bearer '+self.jwt(),'Music-User-Token':token})
             if status==429:
@@ -120,12 +127,13 @@ class App:
         if code or status!=200:raise Error('last' if code==9 else 'failed',code,status)
         return b
     def local(self):return self.mode=='local' or self.mode=='auto' and now()<self.local_until
-    def history(self,id,r,start):
+    def history(self,id,r,start,end=None):
+        if end is None:end=now()
         if self.local():return []
         result=[]
         try:
             for i in range(1,21):
-                b=self.last('user.getRecentTracks',dict(user=r['Username'],sk=self.cred(id,r,'Last'),limit=200,**{'from':start,'to':now(),'page':i}))['recenttracks'];pages=int(b['@attr']['totalPages'])
+                b=self.last('user.getRecentTracks',dict(user=r['Username'],sk=self.cred(id,r,'Last'),limit=200,**{'from':start,'to':end,'page':i}))['recenttracks'];pages=int(b['@attr']['totalPages'])
                 if not isinstance(b['track'],list) or pages>20:raise Error()
                 for q in b['track']:
                     if q.get('@attr',{}).get('nowplaying')=='true':continue
@@ -140,8 +148,9 @@ class App:
         raise Error()
     def submit(self,id,r):
         if not r['Pending']:return
-        history=self.history(id,r,max(now()-14*DAY,min(p['Time'] for p in r['Pending'])-1800))
-        match(r['Pending'],history,r['Ledger'],now())
+        t=now()
+        history=self.history(id,r,max(t-14*DAY,min(p['Time'] for p in r['Pending'])-1800),t)
+        match(r['Pending'],history,r['Ledger'],t)
         keep=[]
         for p in r['Pending']:
             s=p['Status']
@@ -174,7 +183,7 @@ class App:
                 else:r['Issue']='Last.fm ignored some tracks.'
             r['Pending']=r['Pending'][len(batch):];self.save(id,r)
     def compare_stored(self,id,r,t):
-        h=self.history(id,r,t-14*DAY)
+        h=self.history(id,r,t-14*DAY,t)
         r['LocalScan']=self.local();match(r['Window'],h,r['Ledger'],t)
         for p in r['Window']:
             if p['Status']=='Already counted':counted(r,p)
