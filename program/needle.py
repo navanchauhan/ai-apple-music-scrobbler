@@ -134,7 +134,6 @@ class Handler(BaseHTTPRequestHandler):
             state=secrets.token_urlsafe(24);self.setcookie('lastflow',dict(state=state,id=self.id),600)
             return 'https://www.last.fm/api/auth/?'+encq(api_key=app.e['LASTFM_KEY'],cb=app.url+'/api/last/callback?state='+state)
         if op=='apple' and not demo_mode:
-            if r['Paused']:return busy
             token=v('token')
             if not token or len(token)>8192 or token in ('undefined','null'):return conn+'&notice=music-token'
             try:tracks=app.apple(token)
@@ -142,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
             r['Apple']=seal(app.key,token,self.id+'/apple');r['Issue']=''
             if not r['Paused']:watch(r,tracks,now())
             save()
-            if connected(r):
+            if connected(r) and not r['Paused']:
                 try:app.submit(self.id,r)
                 except Exception:r['Issue']='Sync failed. Needle will retry automatically.';save()
             return base
@@ -163,10 +162,10 @@ class Handler(BaseHTTPRequestHandler):
         if op=='sync':
             if r['Paused'] or not demo_mode and now()-r['Checked']<30:return busy
             if demo_mode:r['Checked']=now();return base+'?notice=demo'
-            app.check(self.id,r);return base+'?notice=sync'
+            app.check(self.id,r);return base
         if op=='scan':
             if r['Paused'] or r['Pending']:return busy
-            if not demo_mode:app.check(self.id,r,True)
+            if not demo_mode and not app.check(self.id,r,True):return fail
             return review+'&scan=1'
         if op=='dismiss':
             changed=False
@@ -177,7 +176,12 @@ class Handler(BaseHTTPRequestHandler):
             if r['Paused'] or r['Pending']:return busy
             if not demo_mode:
                 if (app.local() or r['LocalScan']) and v('local-check')!='yes':return review+'&scan=1&notice=local-check'
-                app.check(self.id,r,True)
+                r['Issue']=''
+                try:app.compare_stored(self.id,r,now())
+                except Exception as x:
+                    r['Issue']='Reconnect Last.fm' if getattr(x,'kind','')=='last' else 'Sync failed. Needle will retry automatically.'
+                    save();return review
+                save()
                 if app.local() and v('local-check')!='yes':return review+'&scan=1&notice=local-check'
                 if r['Issue']:return review
                 if r['Pending']:return busy

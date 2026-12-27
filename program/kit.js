@@ -1,11 +1,11 @@
 const b=document.getElementById('apple'),c=document.getElementById('cancel'),f=document.getElementById('apple-form'),m=document.getElementById('message');
-let kit,loading=false,active=false,win,started,closed=0,blocked=false,reset=reconnect,timer,restore,attempt=0;
+let kit,loadFailed=false,loading=false,active=false,win,started,closed=0,blocked=false,reset=reconnect,timer,restore,attempt=0;
 const mobile=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function clean(){active=false;clearInterval(timer);if(restore)restore();restore=null;c.hidden=true}
 function fail(s){clean();b.textContent='Try again';b.disabled=!kit;m.textContent=s}
-function musicKitLoadFailed(){if(!kit)fail('MusicKit could not load. Reload the page to retry.')}
+function musicKitLoadFailed(){if(!kit){loadFailed=true;clean();b.textContent=reconnect?'Reconnect':'Connect';b.disabled=true;m.textContent='MusicKit could not load. Reload the page to retry.'}}
 const loadTimer=setTimeout(musicKitLoadFailed,8000);
-async function ready(){if(kit||loading||!window.MusicKit)return;loading=true;try{await MusicKit.configure({developerToken:developer,app:{name:'Needle'}});kit=MusicKit.getInstance();clearTimeout(loadTimer);b.disabled=false;b.textContent=reconnect?'Reconnect':'Connect';m.textContent=''}catch(e){musicKitLoadFailed()}finally{loading=false}}
+async function ready(){if(loadFailed||kit||loading||!window.MusicKit)return;loading=true;try{await MusicKit.configure({developerToken:developer,app:{name:'Needle'}});if(loadFailed)return;kit=MusicKit.getInstance();clearTimeout(loadTimer);b.disabled=false;b.textContent=reconnect?'Reconnect':'Connect';m.textContent=''}catch(e){musicKitLoadFailed()}finally{loading=false}}
 document.addEventListener('musickitloaded',ready);
 ready();
 function send(token){if(!active||typeof token!=='string'||!token)return;clean();m.textContent='Checking your listening history…';b.textContent='Connecting…';b.disabled=true;f.elements.token.value=token;f.submit()}

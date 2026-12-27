@@ -40,7 +40,7 @@ class App:
         except Exception:pass
         if not isinstance(self.applekey,ec.EllipticCurvePrivateKey) or not isinstance(self.applekey.curve,ec.SECP256R1):self.applekey=None
         folder=e.get('DATA_DIR','data');os.makedirs(folder,mode=0o700,exist_ok=True)
-        self.path=os.path.join(folder,'needle.sqlite');self.db_lock=threading.Lock();self.lock=threading.Lock();self.locks={};self.pace_lock=threading.Lock();self.next_apple=0;self.block=0;self.backoff=0;self.local_until=0;self.live={}
+        self.path=os.path.join(folder,'needle.sqlite');self.db_lock=threading.Lock();self.lock=threading.Lock();self.locks={};self.pace_lock=threading.Lock();self.next_apple=0;self.block=0;self.backoff=0;self.apple_delay=1/self.pace;self.apple_recover_at=None;self.local_until=0;self.live={}
         with self.db() as c:
             c.execute('PRAGMA journal_mode=WAL');c.execute('CREATE TABLE IF NOT EXISTS listeners(id TEXT PRIMARY KEY,due INTEGER NOT NULL,payload BLOB NOT NULL)');c.execute('CREATE INDEX IF NOT EXISTS next_check ON listeners(due)')
         self.opener=urllib.request.build_opener(NoRedirect(),urllib.request.HTTPSHandler(context=ssl.create_default_context()))
@@ -81,7 +81,7 @@ class App:
             with self.pace_lock:
                 t=time.monotonic()
                 if t<self.block:raise Error('rate')
-                time.sleep(max(0,self.next_apple-t));self.next_apple=time.monotonic()+1/self.pace
+                time.sleep(max(0,self.next_apple-t));self.next_apple=time.monotonic()+self.apple_delay
             url='https://api.music.apple.com/v1/me/recent/played/tracks?types=songs&limit=30'+('&offset='+off if off else '')
             status,b,h=self.request(url,headers={'Authorization':'Bearer '+self.jwt(),'Music-User-Token':token})
             if status==429:
@@ -91,12 +91,19 @@ class App:
                     except Exception:
                         try:retry=parsedate_to_datetime(h['Retry-After']).timestamp()-time.time()
                         except Exception:retry=0
-                    self.backoff=min(960,max(30,self.backoff*2));self.block=time.monotonic()+max(retry,self.backoff)
+                    self.backoff=min(960,max(30,self.backoff*2));self.block=max(self.block,time.monotonic()+max(retry,self.backoff))
+                    self.apple_delay=min(16/self.pace,self.apple_delay*2);self.apple_recover_at=self.block+60
                 raise Error('rate')
             if status in (401,403):raise Error('apple')
-            if status!=200 or not isinstance(b.get('data'),list):raise Error()
+            if status!=200 or not isinstance(b,dict) or not isinstance(b.get('data'),list) or any(not isinstance(p,dict) or not p.get('id') for p in b['data']):
+                raise Error()
+            with self.pace_lock:
+                t=time.monotonic()
+                if self.backoff and t>=self.apple_recover_at:
+                    self.apple_delay=max(1/self.pace,self.apple_delay/2)
+                    self.backoff=self.backoff//2 if self.backoff>30 else 0
+                    self.apple_recover_at=t+60 if self.backoff else None
             for p in b['data']:
-                if not p.get('id'):raise Error()
                 a=p.get('attributes') or {};art=(a.get('artwork') or {}).get('url','').replace('{w}','100').replace('{h}','100');u=urllib.parse.urlsplit(art)
                 result.append(dict(ID=p['id'],Title=a.get('name',''),Artist=a.get('artistName',''),Album=a.get('albumName',''),Seconds=int(a.get('durationInMillis') or 0)//1000,Art=art if u.scheme=='https' and (u.hostname or '').endswith('.mzstatic.com') else ''))
             if not full and head and overlap([p['ID'] for p in result],head) is not None:break
@@ -166,6 +173,11 @@ class App:
                 if c==0:counted(r,p,True)
                 else:r['Issue']='Last.fm ignored some tracks.'
             r['Pending']=r['Pending'][len(batch):];self.save(id,r)
+    def compare_stored(self,id,r,t):
+        h=self.history(id,r,t-14*DAY)
+        r['LocalScan']=self.local();match(r['Window'],h,r['Ledger'],t)
+        for p in r['Window']:
+            if p['Status']=='Already counted':counted(r,p)
     def check(self,id,r,compare=False):
         if not connected(r) or r['Paused'] or offline(r):return
         try:
@@ -173,12 +185,14 @@ class App:
         except Exception:return
         try:
             r['Issue']='';prev=r['LastPoll'];t=now()
-            tracks=self.apple(token,r['Head'],compare)
+            try:tracks=self.apple(token,r['Head'],compare)
+            except Exception as x:
+                if not compare:raise
+                if getattr(x,'kind','')=='apple':r['Issue']='Reconnect Apple Music'
+                self.save(id,r)
+                return False
             watch(r,tracks,t)
-            if compare:
-                h=self.history(id,r,t-14*DAY);r['LocalScan']=self.local();match(r['Window'],h,r['Ledger'],t)
-                for p in r['Window']:
-                    if p['Status']=='Already counted':counted(r,p)
+            if compare:self.compare_stored(id,r,t)
             self.save(id,r)
             if not compare:self.submit(id,r)
             p=r['Window'][0] if r['Window'] else {}
@@ -191,4 +205,7 @@ class App:
         except Exception as x:
             r['Issue']={'apple':'Reconnect Apple Music','last':'Reconnect Last.fm','rate':'Apple Music is rate limiting requests. Needle will retry automatically.'}.get(getattr(x,'kind',''),'Sync failed. Needle will retry automatically.')
             r['Checked']=now()
+            self.save(id,r)
+            return False
         self.save(id,r)
+        return True

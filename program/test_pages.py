@@ -14,6 +14,11 @@ class Pages(unittest.TestCase):
                      Recent=[play(dict(Title='Earlier imported',Time=current-500)),play(dict(Title='Newest accepted',Time=current-200))]))
         with patch('pages.now',return_value=current):
             b=render(Local(),r,'/',{},signed=True)
+            for issue in ('Sync failed. Needle will retry automatically.','Apple Music is rate limiting requests. Needle will retry automatically.'):
+                r.update(Issue=issue,Pending=[play({})])
+                self.assertIn('Checks about every 60 minutes',render(Local(),r,'/',{},signed=True))
+            r.update(Issue='',Pending=[],Window=[play(dict(Title='Held',Artist='Synthetic',Seconds=180,Time=current-60,First=current-60,Decision='Likely skip'))])
+            self.assertIn('>1 held for review</a>.</p>',render(Local(),r,'/',{},signed=True))
         self.assertIn('@paper_listener',b)
         self.assertIn('Checks about every 60 minutes',b)
         self.assertLess(b.index('Newest accepted'),b.index('Earlier imported'))

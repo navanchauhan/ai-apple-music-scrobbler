@@ -20,6 +20,8 @@ Exact text that people see. `N`, `name` and `zone` stand for values.
 | `music-denied` | Apple rejected access to listening history. Check your Apple Music subscription and reconnect. |
 | `music-history` | Apple authorization returned, but Needle could not read your listening history. Try again shortly. |
 
+No action leads to `sync`: "Sync now" goes to `/` without a notice.
+
 If the server's Apple signing key cannot be used, Connections shows "Check the Apple Music signing key." in place of a notice.
 
 ## Stored problems
@@ -93,7 +95,7 @@ The rail's footer links "Navan" to `https://web.navan.dev/`.
 - MusicKit did not finish authorization. Allow the Apple Music pop-up and try again.
 - Resetting Apple Music authorization… then "Ready to authorize again." (button: "Connect")
 
-After a failure the button reads "Try again".
+After a failure the button reads "Try again" and can be used again. The one exception is "MusicKit could not load…": the button then still reads "Connect" (or "Reconnect") and stays disabled, because only reloading the page helps.
 
 ## Review history
 

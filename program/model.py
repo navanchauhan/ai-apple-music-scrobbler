@@ -24,6 +24,8 @@ def offline(r): return r['Issue'].startswith('Reconnect')
 def interval(r,t):
     if r['Issue'].startswith('Apple Music is rate'): return 30
     if r['Pending'] or r['Issue'].startswith('Sync failed'): return 120
+    return activity_interval(r,t)
+def activity_interval(r,t):
     age=t-r['Activity']
     return 10 if age<600 else 120 if age<3600 else 600 if age<10800 else 1800 if age<DAY else 3600
 def held(p,t):

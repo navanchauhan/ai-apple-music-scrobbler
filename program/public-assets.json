@@ -37,7 +37,7 @@
   {
     "source": ".spec/copy.md",
     "destination": "assets/copy.md",
-    "sha256": "205183257aa10952ffc1236b785879f53b39f9e3d0d8c08e536740d891dbd4fd"
+    "sha256": "0b075679c0d2726f92d9044b07f96e0d4e9bb1dae05f1b6763ca82f7380454a6"
   },
   {
     "source": ".spec/examples.json",

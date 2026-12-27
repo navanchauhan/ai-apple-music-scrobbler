@@ -33,4 +33,58 @@ class Providers(unittest.TestCase):
                 self.assertIn('100x100',tracks[0]['Art'])
                 self.assertEqual(app.last('auth.getSession',{'token':'xyz'})['session']['name'],'paper_listener')
                 self.assertEqual(app.history('test',r,now()-3600),[]);self.assertTrue(app.local())
+    def test_rate_limit_shared_block_and_recovery(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            app=App(dict(DATA_DIR=folder,APPLE_REQUESTS_PER_SECOND='5',LASTFM_HISTORY_MODE='local'))
+            t=now();clock=[0.0];requests=[]
+            def request(url,**kwargs):
+                requests.append(clock[0])
+                return (429,{}, {'Retry-After':'30'}) if len(requests)<=2 else (200,{'data':[]},{})
+            def sleep(seconds):clock[0]+=seconds
+            with patch('services.time.monotonic',side_effect=lambda:clock[0]),patch('services.time.time',side_effect=lambda:t+clock[0]),patch('services.time.sleep',side_effect=sleep),patch.object(app,'jwt',return_value='fake-token'),patch.object(app,'request',side_effect=request):
+                r=record(dict(Apple=seal(app.key,'fake-apple','one/apple'),Last=seal(app.key,'fake-last','one/last'),Activity=now(),Head=[],Checked=now()-10))
+                app.check('one',r)
+                self.assertIn('rate limiting',r['Issue'])
+                self.assertEqual(interval(r,now()),30)
+                with app.db() as c:self.assertEqual(c.execute('SELECT due FROM listeners WHERE id=?',('one',)).fetchone()[0],now()+30)
+                self.assertEqual(app.apple_delay,.4)
+                clock[0]=15
+                with self.assertRaises(Error) as err:app.apple('another-listener')
+                self.assertEqual(err.exception.kind,'rate')
+                self.assertEqual(requests,[0])
+                clock[0]=30;app.check('one',r)
+                self.assertEqual(app.backoff,60)
+                self.assertEqual(app.apple_delay,.8)
+                clock[0]=60;app.check('one',r)
+                self.assertEqual(requests,[0,30])
+                clock[0]=90;app.check('one',r)
+                self.assertEqual(r['Issue'],'')
+                self.assertEqual(interval(r,now()),10)
+                self.assertEqual(app.apple_delay,.8)
+                with app.db() as c:self.assertEqual(c.execute('SELECT due FROM listeners WHERE id=?',('one',)).fetchone()[0],now()+10)
+                clock[0]=150;app.check('one',r)
+                self.assertEqual(app.apple_delay,.4)
+                self.assertEqual(app.backoff,30)
+                clock[0]=210;app.check('one',r)
+                self.assertEqual(app.apple_delay,.2)
+                self.assertEqual(app.backoff,0)
+    def test_rate_limit_recovery_without_intervening_requests_and_cap(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            app=App(dict(DATA_DIR=folder,APPLE_REQUESTS_PER_SECOND='5'))
+            clock=[0.];limit=[True]
+            def request(*args,**kwargs):
+                return (429,{}, {}) if limit[0] else (200,{'data':[]},{})
+            def sleep(seconds):clock[0]+=seconds
+            with patch('services.time.monotonic',side_effect=lambda:clock[0]),patch('services.time.sleep',side_effect=sleep),patch.object(app,'jwt',return_value='fake'),patch.object(app,'request',side_effect=request):
+                with self.assertRaises(Error):app.apple('fake')
+                self.assertEqual(app.backoff,30)
+                limit[0]=False;clock[0]=90;app.apple('fake')
+                self.assertEqual(app.backoff,0)
+                self.assertEqual(app.apple_delay,.2)
+                limit[0]=True;clock[0]=91
+                for wait,spacing in [(30,.4),(60,.8),(120,1.6),(240,3.2),(480,3.2),(960,3.2),(960,3.2)]:
+                    with self.assertRaises(Error):app.apple('fake')
+                    self.assertEqual(app.backoff,wait)
+                    self.assertEqual(app.apple_delay,spacing)
+                    clock[0]=app.block
 if __name__=='__main__':unittest.main()

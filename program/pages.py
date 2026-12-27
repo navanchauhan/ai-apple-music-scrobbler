@@ -31,7 +31,7 @@ def render(app,r,base,q,night=False,signed=False,return_path=None):
     title={'journal':'Listening journal','review':'Review history','connections':'Connections'}[view]
     if landing:title='Apple Music to Last.fm'
     heading='A journal for Apple Music' if landing else title
-    out=[f'<main class="{'landing' if landing else view}"><h1>{heading}</h1>']
+    out=[f'<main class="{"landing" if landing else view}"><h1>{heading}</h1>']
     if not landing and view=='connections' and not demo_mode and not app.applekey and (not r['Apple'] or r['Issue']=='Reconnect Apple Music'):out.append('<p role="status">Check the Apple Music signing key.</p>')
     elif q.get('notice') in notices:out.append(f'<p role="status">{h(notices[q["notice"]])}</p>')
     if r['Issue']:out.append(f'<p role="status">{h(r["Issue"])}</p>')
@@ -60,10 +60,10 @@ def render(app,r,base,q,night=False,signed=False,return_path=None):
         out.append(f'<h2>Listening history</h2><p>Use the same Apple Music account on each device and turn on <i>Use Listening History</i>. If a play is missing, <a href="{base}?view=review">review your recent tracks</a>.</p>')
         if not demo_mode:out.append('<details><summary>Disconnect services</summary><form method="post" action="/action"><label><input type="checkbox" name="confirm" value="yes" required> Clear Needle’s music data and credentials. Last.fm plays will remain.</label>'+button('disconnect','Disconnect')+'</form></details>')
     elif view=='journal':
-        t=now();i=interval(r,t);cadence='Paused' if r['Paused'] else 'Offline' if offline(r) else 'Checks about every '+(f'{i} seconds' if i<60 else f'{i//60} minutes' if i<=3600 else '60 minutes')
+        t=now();i=activity_interval(r,t);cadence='Paused' if r['Paused'] else 'Offline' if offline(r) else 'Checks about every '+(f'{i} seconds' if i<60 else f'{i//60} minutes' if i<=3600 else '60 minutes')
         out.append(f'<p class="meta">{r["Total"]:,} scrobbles sent · Last checked {fmt(r["Checked"])} · {cadence}</p><div class="actions">'+form(base,'sync','Sync now',r['Paused'] or offline(r))+form(base,'resume' if r['Paused'] else 'pause','Resume syncing' if r['Paused'] else 'Pause syncing',offline(r))+'</div>')
         n=sum(bool(held(p,t)) for p in r['Window'])
-        if n:out.append(f'<p><a href="{base}?view=review">{n} held for review</a></p>')
+        if n:out.append(f'<p><a href="{base}?view=review">{n} held for review</a>.</p>')
         if demo_mode and not r['Paused']:out.append(disc(dict(Title='Marble Static',Artist='The Harbour Clocks',Album='Slow Ferries')))
         elif not r['Paused'] and not offline(r):out.append('<div id="live"></div><script src="/live.js"></script>')
         out.append('<div class="tablehead"><h2>Recent scrobbles</h2>')
