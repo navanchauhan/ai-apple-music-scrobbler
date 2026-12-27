@@ -16,7 +16,7 @@ Everything under `program/`. It must run when that is the only folder delivered,
 
 - `program/run`: an executable that runs the server in the foreground, from any working directory, using the settings in [operations.md](operations.md). It must not download anything when it runs, and must pass on `SIGTERM`.
 - Your source and your own tests.
-- `program/NOTES.md`: how to build and run it, required runtime versions, questions and choices, and anything you know to be missing.
+- `program/NOTES.md`: how to build and run it, required runtime versions (name the lowest one you really ran it on), questions and choices, and anything you know to be missing.
 
 It will be judged in a fresh copy, on a machine without internet access, with `HTTPS_PROXY` and a certificate file pointing at stand-ins. `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS` and `NODE_USE_ENV_PROXY=1` are all set; make sure your HTTP client uses one of them. Dependencies must be inside `program/` or agreed in advance.
 

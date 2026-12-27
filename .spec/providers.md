@@ -9,7 +9,7 @@ Needle talks to three services over HTTPS. Sample messages are in [fixtures/prov
 - Use from each item: `id`, `attributes.name`, `artistName`, `albumName`, `durationInMillis` (whole seconds, rounded down) and `artwork.url` with `{w}` and `{h}` replaced by 100. Keep the picture only if it is `https` on a host ending in `.mzstatic.com`.
 - `401` or `403` means the listener's permission is gone. Any other status but `200`, unreadable JSON, a missing `data` list or an item without an id is a failure, and none of the reply is used.
 - **[APPLE-2]** All requests to Apple, for all listeners, share one pace: `APPLE_REQUESTS_PER_SECOND`, evenly spaced.
-- **[APPLE-3]** After a `429`, no request may be made for anyone for at least 30 seconds, or as long as `Retry-After` says (seconds or a date) if longer. Repeated limits double the wait each time, up to about 16 minutes, and slow the pace; it recovers step by step, once requests succeed again for a minute. Checks meanwhile report the rate limit without contacting Apple.
+- **[APPLE-3]** After a `429`, no request may be made for anyone for at least 30 seconds, or as long as `Retry-After` says (seconds or a date) if longer. Repeated limits double the wait each time (30 seconds, 1 minute, 2 minutes…), up to about 16 minutes, and slow the pace: each limit also doubles the time between requests, up to 16 times the usual. Both recover together, one step at a time: a request that succeeds at least a minute after the wait ended undoes the last doubling, and so does the next one at least a minute after that. After one limit and one such request, a new limit means 30 seconds again. Checks meanwhile report the rate limit without contacting Apple.
 
 ## Last.fm
 

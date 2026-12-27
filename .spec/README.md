@@ -34,6 +34,12 @@ In the exported package, `reconstruction.json` sums up the promises, the interfa
 
 ## Versions
 
+**3 (27 December 2026).** The second reconstruction showed one contradiction and a few silences. Every change was measured on the same original. No requirement was added, removed or loosened, and the checks are the same.
+
+- Corrected: when Apple's library cannot be loaded, the button does not read "Try again" (KIT-3, [copy.md](copy.md#connecting-apple-music)).
+- Said for the first time: how the pace and the wait grow and recover after a rate limit (APPLE-3), when ordinary checks return, connecting Apple Music while paused (CONN-3), what the shown interval depends on (JRN-1), that long names wrap (VIS-4, VIS-5), that no action leads to the `sync` notice, where actions go when Apple Music cannot be read ([http.md](http.md#actions)), and that "Add selected" does not ask Apple again (REV-5).
+- For the builder's notes: name only runtime versions that were tried.
+
 **2 (26 December 2026).** The first reconstruction showed where version 1 was silent, unclear or wrong. Every addition was observed on the same original. No requirement was removed or loosened, and no names were added.
 
 - Said for the first time: how soon to check after connecting or resuming (DET-3), who is named in the rail's footer, how long intervals are worded (JRN-1), when Apple's library may announce itself, that "newest first" means by play time (JRN-2), the font family names (VIS-7), and that `program/` must stand alone.

@@ -24,6 +24,7 @@ Each of these is a choice the spec needed. The reason is given so that Navan can
 | The original's oddities are kept unless listed as optional in `gaps.md`. | The task is to recreate Needle, not to improve it silently. |
 | What only the snapshots showed is now also written down (version 2 of the spec). | A builder should not have to discover requirements by measuring pictures. |
 | Styles use the font names stored in the supplied font files. | It was expected but never said. The names come from the fonts, not from the original's code. |
+| When Apple's library cannot be loaded, the button keeps reading "Connect" (version 3 of the spec). | The spec contradicted the original, and Navan's aim is to recreate the original. |
 | Outgoing requests must honour the usual proxy and certificate settings. | The original does. It is also the only way to observe it without real accounts. |
 
 ## Questions for Navan

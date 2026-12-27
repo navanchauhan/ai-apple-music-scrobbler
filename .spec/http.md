@@ -41,6 +41,7 @@ A listener's actions, with the fields each needs. All of them redirect with `303
 
 - **[AUTH-5]** Without a valid session, every action except `theme` must go to `/?notice=auth`, and `/api/playing` must give `401`.
 - Any other failure goes to `/?notice=failed`: an unknown `op`, `disconnect` without `confirm=yes`, a storage or provider error, or an action that needs both accounts when one is missing or needs reconnecting. The accounts are not needed for `theme`, `logout`, `last`, `apple` and `disconnect`.
+- When Apple Music cannot be read (an error, a refusal, or a wait after a rate limit), `sync` and `resume` still go to `/`, and the page shows the stored problem. `scan` goes to `/?notice=failed` and stores no problem, except "Reconnect Apple Music" after a refusal.
 - If the listener's record is already being worked on, the action does not wait; it goes to `/?notice=busy`.
 
 ## Security
