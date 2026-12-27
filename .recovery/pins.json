@@ -2,7 +2,7 @@
  "repository": "https://github.com/navanchauhan/ai-apple-music-scrobbler",
  "original": "96ff7e354f501ce2193c995de174189c2f3cfc1a",
  "spec": "821c8617eda7feb46398e42feaac72f44b984ffd",
- "candidate": "f17bdbab7d4afca657536ffccde82b2cf0921a2e",
+ "candidate": "e1f31df3bc2a02afadbe19d3e26a7e63f63b13b7",
  "packages": {
   "needle-spec.tar.gz": {
    "sha256": "2582a4c6696dfb6915830c9b53dff34b0dbcdbbf309f6f35f159b17f90e51294",
@@ -46,7 +46,7 @@
  ],
  "candidate_program": {
   "files": 31,
-  "sha256": "ca47fab54f6b09f8b1c9fc624da9fa31719faa7e8ff41477efdc9390ab645e8a"
+  "sha256": "53890a788cf1fde08f2ef7ab474b521594862afd19ebe387624fcb0d74917682"
  },
  "accepted": {
   "commit": "f17bdbab7d4afca657536ffccde82b2cf0921a2e",
