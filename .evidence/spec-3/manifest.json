@@ -1,0 +1,171 @@
+{
+  "behaviors": [
+    {
+      "id": "public",
+      "observable": "Without an account, people see the landing page, a working demo and a day or night edition, and a server without credentials says how to set it up."
+    },
+    {
+      "id": "auth",
+      "observable": "Only people who complete the WorkOS sign-in get a session; forged, borrowed and cross-site requests do nothing."
+    },
+    {
+      "id": "connect",
+      "observable": "People connect both accounts, start from what Apple already lists without sending it, and can erase everything by disconnecting."
+    },
+    {
+      "id": "detect",
+      "observable": "A track heard for half its length or four minutes is sent once with its first-seen time; skips, batches and gaps wait for review."
+    },
+    {
+      "id": "match",
+      "observable": "Plays are paired one to one with Last.fm history by name and time, and uncertain pairs are shown as uncertain."
+    },
+    {
+      "id": "submit",
+      "observable": "Queued plays reach the right Last.fm account in batches of at most 50, and lost replies never cause a second scrobble."
+    },
+    {
+      "id": "review",
+      "observable": "People compare, add and dismiss plays, pause and resume, and nothing invalid or unconfirmed is sent."
+    },
+    {
+      "id": "failures",
+      "observable": "When a service refuses, limits or garbles a request, nothing is lost or sent blindly, and people see what to do."
+    },
+    {
+      "id": "live",
+      "observable": "The journal shows what is playing, and Last.fm is told only if the listener asked for that."
+    },
+    {
+      "id": "storage",
+      "observable": "Existing databases open, credentials are encrypted as described, and limits on what is kept are respected."
+    },
+    {
+      "id": "operations",
+      "observable": "Settings are validated, the environment wins over the file, and quiet listeners are checked less often."
+    },
+    {
+      "id": "published",
+      "observable": "The worked examples and the encryption example in this spec are true of the program."
+    },
+    {
+      "id": "layout",
+      "observable": "Pages fit from 320 to 1440 pixels, use the stated colours and type, work without scripts and by keyboard, and respect reduced motion."
+    },
+    {
+      "id": "musickit",
+      "observable": "Apple's sign-in window works, and every way it can fail has its own message and a way to try again."
+    },
+    {
+      "id": "visual",
+      "observable": "With the published listener, every page looks like its snapshot at desktop, tablet and phone size."
+    }
+  ],
+  "charter": "charter/package/v0",
+  "compatibility": [
+    "Databases written by the original open unchanged, and stay readable by it.",
+    "Page addresses, form fields and the return addresses registered with WorkOS and Last.fm stay the same.",
+    "The same settings work."
+  ],
+  "files": {
+    ".humans/constitution.md": "100644 sha256:d9d4d9f5cf4ceb2021d4d412cb73bf1d176ca34bb082b62771befeefaee6805a",
+    ".humans/product.md": "100644 sha256:218c24e604f6b83a776da70974f40a09ead39558bd8e8a89136072dbfdfd05e6",
+    ".humans/rulings.md": "100644 sha256:d19fb0854c1ed63baf03d6e699d8e9d017ff43df0c034653645651acad92f5fe",
+    ".spec/README.md": "100644 sha256:5db3d52f08f77d39262720ba6688fdc27b51b9d4fb4567f98269b456a0c9471d",
+    ".spec/copy.md": "100644 sha256:0b075679c0d2726f92d9044b07f96e0d4e9bb1dae05f1b6763ca82f7380454a6",
+    ".spec/coverage.md": "100644 sha256:c917b68076611d5cafa469cb0bad8f93bb71ff73fa64859afa40cb392cd33420",
+    ".spec/examples.json": "100644 sha256:90a023f16199e4a648571a21cc3efeb998468433dc444a3d20f6cf9429c83c86",
+    ".spec/fixtures/listener.json": "100644 sha256:64777bed4f03911ffa63dbf891d1f8c98fa2da768685287b5bbc707ef58d061c",
+    ".spec/fixtures/provider-messages.json": "100644 sha256:127b8d85d7200a13d28e6a027f5a05607b4834a585678948d4d901be7325507d",
+    ".spec/fixtures/sealed.json": "100644 sha256:09eb17907c7b36e0516f789a95205652f5d4209cabc7abb45a74991d89f0d998",
+    ".spec/gaps.md": "100644 sha256:cf2981536ca9449512c627536b4ff39dca0bc5b1a7373bb238cf8d77afc58efc",
+    ".spec/http.md": "100644 sha256:75c927004451cf98c3b2476539a88ac16a21390e4045413893d7dd5d34bb010e",
+    ".spec/listening.md": "100644 sha256:fdc78f74029beacb0024320c3a84757267771560e46eb8af7a71ec2215ef412b",
+    ".spec/operations.md": "100644 sha256:67e7acc3ee8486cba94db55623262d03958e8723616341de600006a5a9cb8261",
+    ".spec/pages.md": "100644 sha256:4fa84d8a3b459d763a2dbfd93fc41639c6fc116a37f40f5db2a3259f23ad4683",
+    ".spec/providers.md": "100644 sha256:5f893373fa14286b429a853b11a0983eae2f1aa372945fb0ac883417ff9b6a2d",
+    ".spec/reconstruct.md": "100644 sha256:1e2fba700721d52317dc2c1f195d0a69768734e3e509160f8bbf4fe4a1cba86d",
+    ".spec/resources/fonts/Abril-LICENSE.txt": "100644 sha256:4e65e75d5b12be85144934d41e8a1895c14600ff6f56467d46acf73440adf0e0",
+    ".spec/resources/fonts/EBGaramond-Bold.woff2": "100644 sha256:89a8fe92d4f67e5a075de9bd76dd3e1870cced761b66d0a2fd0d1173ac2cfc2f",
+    ".spec/resources/fonts/EBGaramond-BoldItalic.woff2": "100644 sha256:8efafe918b233297e4c3788e9f91770de61cbc4536400ccddab5a90c4fcf6784",
+    ".spec/resources/fonts/EBGaramond-Italic.woff2": "100644 sha256:f0a8689bcf93c06d3ece72f4366cc378fd21d5f36a9e82218f50636269ba0ce6",
+    ".spec/resources/fonts/EBGaramond-OFL.txt": "100644 sha256:058611bd968817d532cedeab6acaa055e882d365a88523df00e7917ad7a0f704",
+    ".spec/resources/fonts/EBGaramond-Regular.woff2": "100644 sha256:1b2a82ee1526229ad9ba4f452d0d840280335e642aee9812296aac60d9144500",
+    ".spec/resources/fonts/abril.woff2": "100644 sha256:edf7a1f3bc22e815ea426b102fa0493d20af482b242066e689a1263ebb2eeb68",
+    ".spec/snapshots/connections-desktop.png": "100644 sha256:fb69c48687183095056a7d59488e71a41c96c05612b48a2a5b10766119f9bd1c",
+    ".spec/snapshots/connections-phone.png": "100644 sha256:2437a0c5b09b508a3cea129f249a296575303d17ae48e96254f67b3d8c4b37eb",
+    ".spec/snapshots/connections-tablet.png": "100644 sha256:0a1fadc1f04e31921338f943daf0ce525b04869a624f359648911f65981038f5",
+    ".spec/snapshots/journal-desktop.png": "100644 sha256:bb38422488ad0cef7b22bd8061a1494494640c9103c0ebe389ad0d56564e7062",
+    ".spec/snapshots/journal-night-desktop.png": "100644 sha256:865b13939ec3df9caaf379cd944130dd8b88471d9f7255c6740081ca0c198779",
+    ".spec/snapshots/journal-night-phone.png": "100644 sha256:7896f1f4c1a43bb7feb0d8ab8f07ff82f8d1e5129d32f600628eca6d4ebdd6f1",
+    ".spec/snapshots/journal-night-tablet.png": "100644 sha256:d32d18357f9fad79960440f3adf6c4b8222aa0b441d0f895b9bd3d85f96c0639",
+    ".spec/snapshots/journal-phone.png": "100644 sha256:7315f4c5c7507e4636cbf72ff77995ed7317db2e19cb1555d767d4c0acd1aa20",
+    ".spec/snapshots/journal-tablet.png": "100644 sha256:ffb08967919dcd1fc55df891c4282626ff5f43b645103a4dfaedea00076f1973",
+    ".spec/snapshots/landing-desktop.png": "100644 sha256:53d19e89ea40d1046930ab3bb1cd10db8f5e977ac47dd32886ae7ccaddaca90d",
+    ".spec/snapshots/landing-phone.png": "100644 sha256:90632a72055d1dee7d268eb5fae99b57f657e650c3953fcf3a38713285292eae",
+    ".spec/snapshots/landing-tablet.png": "100644 sha256:00e214b1dd5749ffbfe99e1c383191b54e946ffa369dc239c725b04423ba2328",
+    ".spec/snapshots/review-desktop.png": "100644 sha256:a36c6e7080f1fa6151aabe44449d83711f212df3e72251b2be17cd85c8111663",
+    ".spec/snapshots/review-phone.png": "100644 sha256:f8df927e8d0cf851d6e9e6319136dabc18dac4aed8ffcec7d67a9342d7bacff7",
+    ".spec/snapshots/review-tablet.png": "100644 sha256:b6393dc7328ff16919bc6a7ee6fcdb53f9249981edb894c55fadda9fab8c6621",
+    ".spec/storage.md": "100644 sha256:024cd7e8442baf954bac29d50a3d371ac5e088399ad4545001d091e24fec6c81",
+    ".spec/visual.md": "100644 sha256:c00d18b5b18bb7d177b06c97ddbb99a8542ab2d57992f578d3d048fac534d904"
+  },
+  "id": "needle",
+  "intent": "People who listen on Apple Music get an accurate, private record of what they played on Last.fm, without sending a play twice, from a program that can be rebuilt in any language from .humans and .spec.",
+  "interface": {
+    "api": [
+      "An executable, program/run, that serves HTTP in the foreground until SIGTERM, configured as in .spec/operations.md.",
+      "The addresses, forms, cookies and headers in .spec/http.md.",
+      "The requests to Apple Music, Last.fm and WorkOS in .spec/providers.md, through HTTPS_PROXY when set."
+    ],
+    "data": [
+      "One SQLite file with encrypted credentials, exactly as in .spec/storage.md."
+    ],
+    "errors": [
+      "Notices and stored problems with the wording in .spec/copy.md.",
+      "Status codes in .spec/http.md, and a non-zero exit code for unusable settings."
+    ],
+    "ui": [
+      "The pages in .spec/pages.md, with the wording in .spec/copy.md and the appearance in .spec/visual.md."
+    ]
+  },
+  "migrations": [
+    "Plays labelled Experiment in old records become dismissed manual reviews when read.",
+    "Fields missing from old records count as empty, zero or false."
+  ],
+  "non_goals": [
+    "The original's language, structure, libraries, markup and tests.",
+    "Existing sessions: people may have to sign in once more.",
+    "The real song names in the original's demo.",
+    "Deploying, publishing, or replacing the original."
+  ],
+  "open_decisions": [
+    "Language, structure, libraries and packaging.",
+    "Names and formats of cookies, and addresses of styles, scripts and fonts.",
+    "Everything marked optional in .spec/gaps.md, noted in program/NOTES.md.",
+    "Which invented tracks the demo shows."
+  ],
+  "program": "program/run",
+  "visual_evidence": [
+    {
+      "file": ".spec/snapshots/landing-desktop.png",
+      "shows": "Landing page at 1280 by 900. Also -tablet and -phone."
+    },
+    {
+      "file": ".spec/snapshots/journal-desktop.png",
+      "shows": "Listening journal with a record playing, for the made-up listener. Also -tablet and -phone."
+    },
+    {
+      "file": ".spec/snapshots/journal-night-desktop.png",
+      "shows": "The same in night mode. Also -tablet and -phone."
+    },
+    {
+      "file": ".spec/snapshots/review-desktop.png",
+      "shows": "Review history with a stored comparison. Also -tablet and -phone."
+    },
+    {
+      "file": ".spec/snapshots/connections-desktop.png",
+      "shows": "Connections with both accounts connected. Also -tablet and -phone."
+    }
+  ]
+}

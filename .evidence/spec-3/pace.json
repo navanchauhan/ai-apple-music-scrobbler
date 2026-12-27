@@ -1,0 +1,54 @@
+{
+ "requests_per_second": 5,
+ "tolerances_in_seconds": {
+  "spacing_before": [
+   0.18,
+   0.28
+  ],
+  "first_wait": [
+   29.5,
+   34
+  ],
+  "spacing_after_limit": [
+   0.36,
+   0.56
+  ],
+  "spacing_after_good_minute": [
+   0.18,
+   0.28
+  ],
+  "second_wait": [
+   29.5,
+   34
+  ]
+ },
+ "results": [
+  {
+   "program": "original",
+   "measured": {
+    "spacing_before": 0.2,
+    "first_wait": 30.12,
+    "spacing_after_limit": 0.4,
+    "spacing_after_good_minute": 0.2,
+    "second_wait": 30.15
+   },
+   "outside": [],
+   "status": "passed"
+  },
+  {
+   "program": "round-2",
+   "measured": {
+    "spacing_before": 0.21,
+    "first_wait": 30.06,
+    "spacing_after_limit": 0.21,
+    "spacing_after_good_minute": 0.21,
+    "second_wait": 60.02
+   },
+   "outside": [
+    "spacing_after_limit",
+    "second_wait"
+   ],
+   "status": "failed"
+  }
+ ]
+}

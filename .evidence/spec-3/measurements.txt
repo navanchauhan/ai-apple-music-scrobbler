@@ -1,0 +1,58 @@
+original | library_cannot_load | new: Connect, disabled; 9 seconds later: Connect, disabled; old: Reconnect, disabled; 9 seconds later: Reconnect, disabled
+round-2 | library_cannot_load | new: Try again, disabled; 9 seconds later: Try again, disabled; old: Try again, disabled; 9 seconds later: Try again, disabled
+original | other_failures | Try again, enabled
+round-2 | other_failures | Try again, enabled
+original | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:35 PM · Checks about every 10 seconds Sync now Pause syn'; next request 63s after the limit; then problem '', next in 10s
+round-2 | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:35 PM · Checks about every 30 seconds Sync now Pause syn'; next request 59s after the limit; then problem '', next in 10s
+original | apple_while_paused | goes to /; reads 1; saved token fresh; fields changed ['Apple', 'Checked']; paused True; Head None; page says Paused True; further reads in 12s 0; refused permission /?view=connections&notice=music-denied; no token /?view=connections&notice=music-token; after resuming: first play True, queue 0, sent 0, '', next in 10s
+round-2 | apple_while_paused | goes to /?notice=busy; reads 0; saved token mut; fields changed []; paused True; Head None; page says Paused True; further reads in 12s 0; refused permission /?notice=busy; no token /?notice=busy; after resuming: first play False, queue 0, sent 0, '', next in -1798355126s
+original | long_names | 
+    900px Recent scrobbles: [width, row height, cut off, line boxes] [[410, 90, False, 4], [410, 94, False, 4], [410, 90, False, 4], [410, 94, False, 4], [410, 69, False, 3]]; album shown once: 1; last cell [159, 90, False, 1]; sideways scroll False
+    900px Compared plays: [width, row height, cut off, line boxes] [[228, 70, False, 3], [228, 145, False, 6], [228, 118, False, 5], [228, 145, False, 6], [228, 70, False, 2]]; album shown once: 0; last cell [199, 70, False, 1]; sideways scroll False
+    390px Recent scrobbles: [width, row height, cut off, line boxes] [[250, 112, False, 5], [250, 140, False, 6], [250, 112, False, 5], [250, 165, False, 6], [250, 90, False, 4]]; album shown once: 1; last cell [97, 112, False, 2]; sideways scroll False
+    390px Compared plays: [width, row height, cut off, line boxes] [[191, 102, False, 3], [191, 177, False, 6], [191, 174, False, 6], [191, 202, False, 7], [191, 102, False, 2]]; album shown once: 0; last cell [347, 102, False, 1]; sideways scroll False
+    320px Recent scrobbles: [width, row height, cut off, line boxes] [[205, 134, False, 6], [205, 165, False, 7], [205, 134, False, 6], [205, 165, False, 7], [205, 90, False, 4]]; album shown once: 1; last cell [80, 134, False, 2]; sideways scroll False
+    320px Compared plays: [width, row height, cut off, line boxes] [[157, 126, False, 4], [157, 202, False, 6], [157, 197, False, 7], [157, 251, False, 9], [157, 151, False, 5]]; album shown once: 0; last cell [285, 126, False, 1]; sideways scroll False
+round-2 | long_names | 
+    900px Recent scrobbles: [width, row height, cut off, line boxes] [[279, 71, True, 3], [279, 71, True, 3], [279, 71, True, 3], [279, 71, True, 3], [279, 71, True, 3]]; album shown once: 1; last cell [289, 71, False, 1]; sideways scroll False
+    900px Compared plays: [width, row height, cut off, line boxes] [[227, 69, False, 3], [227, 121, False, 5], [227, 69, True, 3], [227, 147, False, 6], [227, 69, False, 3]]; album shown once: 0; last cell [199, 69, False, 1]; sideways scroll False
+    390px Recent scrobbles: [width, row height, cut off, line boxes] [[171, 71, True, 3], [171, 71, True, 3], [171, 71, True, 3], [171, 71, True, 3], [171, 71, True, 3]]; album shown once: 1; last cell [176, 71, False, 1]; sideways scroll False
+    390px Compared plays: [width, row height, cut off, line boxes] [[208, 107, False, 3], [208, 184, False, 6], [208, 107, True, 3], [208, 184, False, 6], [208, 107, False, 3]]; album shown once: 0; last cell [347, 107, False, 1]; sideways scroll False
+    320px Recent scrobbles: [width, row height, cut off, line boxes] [[140, 71, True, 3], [140, 71, True, 3], [140, 71, True, 3], [140, 71, True, 3], [140, 71, True, 3]]; album shown once: 1; last cell [145, 71, False, 1]; sideways scroll False
+    320px Compared plays: [width, row height, cut off, line boxes] [[171, 107, False, 3], [171, 210, False, 7], [171, 107, True, 3], [171, 210, False, 7], [171, 133, False, 4]]; album shown once: 0; last cell [285, 107, False, 1]; sideways scroll False
+original | sync_and_held | sync goes to /; page says '1 held for review. ', link True
+round-2 | sync_and_held | sync goes to /?notice=sync; page says '1 held for review R', link True
+original | shown_interval | {'recent, sync failed': '10 seconds', 'recent, queued play': '10 seconds', 'recent, rate limited': '10 seconds', 'old, rate limited': '60 minutes', 'old, sync failed': '60 minutes'}
+round-2 | shown_interval | {'recent, sync failed': '2 minutes ', 'recent, queued play': '2 minutes ', 'recent, rate limited': '30 seconds', 'old, rate limited': '30 seconds', 'old, sync failed': '2 minutes '}
+original | actions_when_apple_fails | 
+    refused scan: ('/?notice=failed', 'Reconnect Apple Music', 1, 0)
+    refused import: ('/?notice=added', '', 0, 2)
+    refused sync: ('/', 'Reconnect Apple Music', 1, 0)
+    refused resume: ('/', 'Reconnect Apple Music', 1, 0)
+    broken scan: ('/?notice=failed', '', 1, 0)
+    broken import: ('/?notice=added', '', 0, 2)
+    broken sync: ('/', 'Sync failed. Needle will', 1, 0)
+    broken resume: ('/', 'Sync failed. Needle will', 1, 0)
+    limited scan: ('/?notice=failed', '', 1, 0)
+    waiting scan: ('/?notice=failed', '', 0, 0)
+    waiting import: ('/?notice=added', '', 0, 2)
+    waiting sync: ('/', 'Apple Music is rate limi', 0, 0)
+    waiting resume: ('/', 'Apple Music is rate limi', 0, 0)
+round-2 | actions_when_apple_fails | 
+    refused scan: ('/?view=review&scan=1', 'Reconnect Apple Music', 1, 0)
+    refused import: ('/?view=review', 'Reconnect Apple Music', 1, 0)
+    refused sync: ('/?notice=sync', 'Reconnect Apple Music', 1, 0)
+    refused resume: ('/', 'Reconnect Apple Music', 1, 0)
+    broken scan: ('/?view=review&scan=1', 'Sync failed. Needle will', 1, 0)
+    broken import: ('/?view=review', 'Sync failed. Needle will', 1, 0)
+    broken sync: ('/?notice=sync', 'Sync failed. Needle will', 1, 0)
+    broken resume: ('/', 'Sync failed. Needle will', 1, 0)
+    limited scan: ('/?view=review&scan=1', 'Apple Music is rate limi', 1, 0)
+    waiting scan: ('/?view=review&scan=1', 'Apple Music is rate limi', 0, 0)
+    waiting import: ('/?view=review', 'Apple Music is rate limi', 0, 0)
+    waiting sync: ('/?notice=sync', 'Apple Music is rate limi', 0, 0)
+    waiting resume: ('/', 'Apple Music is rate limi', 0, 0)
+original | recovery | usual 0.2s, 1st limit: nothing sent before 30s: True, spacing 0.4s, 2nd limit: nothing sent before 60s: True, spacing 0.8s, after good minute 1: 0.4s, after good minute 2: 0.2s, new limit: nothing sent before 30s: True, spacing 0.4s
+round-2 | recovery | usual 0.2s, 1st limit: nothing sent before 30s: True, spacing 0.2s, 2nd limit: nothing sent before 60s: True, spacing 0.2s, after good minute 1: 0.2s, after good minute 2: 0.2s, new limit: nothing sent before 30s: True, spacing Nones
+original | ladder | usual 0.2s, limit 1: nothing before 30s: True, then spacing 0.4s, limit 2: nothing before 60s: True, then spacing 0.8s, limit 3: nothing before 120s: True, then spacing 1.6s, limit 4: nothing before 240s: True, then spacing 3.2s, limit 5: nothing before 480s: True, then spacing 3.2s
+round-2 | ladder | usual 0.2s, limit 1: nothing before 30s: True, then spacing 0.2s, limit 2: nothing before 60s: True, then spacing 0.2s, limit 3: nothing before 120s: True, then spacing 0.2s, limit 4: nothing before 240s: True, then spacing 0.2s, limit 5: nothing before 480s: True, then spacing 0.2s
