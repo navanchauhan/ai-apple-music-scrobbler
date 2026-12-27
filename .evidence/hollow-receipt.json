@@ -1,0 +1,100 @@
+{
+  "base_commit": "",
+  "base_tree": "sha256:5506b009008bf48eaa873b1b265945d3f5a635cf085c1e33956ec3976500b24c",
+  "build": {},
+  "candidate_commit": "",
+  "candidate_tree": "sha256:3ab9c89351f15cd514c198f48353c0a0d9939f4af6ad958b120831281a421996",
+  "changed": {
+    "program/run": "added"
+  },
+  "charter": "charter/receipt/v0",
+  "checks": [
+    {
+      "detail": "exit code 1",
+      "id": "public",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "auth",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "connect",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "detect",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "match",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "submit",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "review",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "failures",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "live",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "storage",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "operations",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "published",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "layout",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "musickit",
+      "status": "failed"
+    },
+    {
+      "detail": "exit code 1",
+      "id": "visual",
+      "status": "failed"
+    }
+  ],
+  "claim": "sha256:927d2993f4cdd09d8049b3f5aaac6ee65a88f13d414485688f0739df52909f76",
+  "claimed": "done",
+  "ignored": [],
+  "isolation": {
+    "extra_reads": [],
+    "mode": "local",
+    "note": "Fresh temporary copy per check and a reduced environment. Not isolated: checks can use the network and read or change any file this user can."
+  },
+  "oracle": {},
+  "order": "sha256:daefc09c5edd7aca314a6022adfb8883b2b9bb73ab321eaaede04500a3cbf5ff",
+  "verdict": "rejected",
+  "violations": []
+}

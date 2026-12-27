@@ -1,0 +1,236 @@
+[
+ {
+  "fault": "scrobbles after a quarter of the track",
+  "check": "detect.thresholds",
+  "rejected": true,
+  "because": "181s track after 80s: 1 sent"
+ },
+ {
+  "fault": "sends skipped tracks",
+  "check": "detect.likely_skip",
+  "rejected": true,
+  "because": "Copper Meridian 92The Silver Meridian 74 Missing Dec 27, 11:12 AM"
+ },
+ {
+  "fault": "sends whole batches",
+  "check": "detect.batches_wait_for_review",
+  "rejected": true,
+  "because": "batch label"
+ },
+ {
+  "fault": "ignores a long gap between checks",
+  "check": "detect.polling_gap",
+  "rejected": true,
+  "because": "Amber Kettle 17The Nickel Teacup 26 Missing Dec 27, 11:04 AM"
+ },
+ {
+  "fault": "imports the first history it sees",
+  "check": "connect.first_connection",
+  "rejected": true,
+  "because": "page contains 'held for review'"
+ },
+ {
+  "fault": "guesses after losing its place",
+  "check": "detect.lost_overlap",
+  "rejected": true,
+  "because": "no warning within 8s"
+ },
+ {
+  "fault": "one Last.fm play hides two",
+  "check": "match.one_play_matches_once",
+  "rejected": true,
+  "because": "['Umber Compass 30The Marble Orchard 83 Already counted Dec 27, 10:56 AM', 'Umber Compass 30The Marble Orchard 83 Possible match Dec 27, 10:53 AM', 'Umber Compa"
+ },
+ {
+  "fault": "treats a near time as the same play",
+  "check": "match.closeness",
+  "rejected": true,
+  "because": "-31s apart: 'Quiet Sundial 94The Cobalt Railway 81 Already counted Dec 27, 9:13 AM', expected Possible match"
+ },
+ {
+  "fault": "compares names literally",
+  "check": "match.names_ignore_case_spacing_and_punctuation",
+  "rejected": true,
+  "because": "Don't Stop (Harbour Mix)Lantern & Fern Missing Dec 27, 10:56 AM"
+ },
+ {
+  "fault": "invents times between plays",
+  "check": "match.times_are_not_invented",
+  "rejected": true,
+  "because": "Velvet Gazette 64The Juniper Doorway 38 Missing Dec 27, 10:53 AM"
+ },
+ {
+  "fault": "reads one page of history",
+  "check": "match.long_histories_are_read_in_full",
+  "rejected": true,
+  "because": "Distant Quarry 74The Quiet Doorway 17 Missing Dec 27, 12:06 AM"
+ },
+ {
+  "fault": "forgets its own ledger",
+  "check": "match.the_ledger_and_the_window",
+  "rejected": true,
+  "because": "Juniper Teacup 49The Umber Kettle 25 Missing Dec 27, 10:51 AM"
+ },
+ {
+  "fault": "sends 100 plays at once",
+  "check": "submit.batches_of_fifty",
+  "rejected": true,
+  "because": "no 60 plays within 8s"
+ },
+ {
+  "fault": "resends when a reply is lost",
+  "check": "submit.lost_reply_without_history",
+  "rejected": true,
+  "because": "an unverified play is not resent"
+ },
+ {
+  "fault": "counts plays Last.fm ignored",
+  "check": "submit.ignored_plays",
+  "rejected": true,
+  "because": "page does not show 'Last.fm ignored some tracks.'; it shows: 'Needle Listening journal Review history Connections @listener_user_one Night mode Sign out Listeni"
+ },
+ {
+  "fault": "retries every few seconds",
+  "check": "submit.lost_reply_is_not_sent_twice",
+  "rejected": true,
+  "because": "retried after two minutes"
+ },
+ {
+  "fault": "sends when history cannot be read",
+  "check": "failures.other_history_errors_stop_sending",
+  "rejected": true,
+  "because": "no six failures within 8s"
+ },
+ {
+  "fault": "keeps asking a rate-limited service",
+  "check": "failures.rate_limits",
+  "rejected": true,
+  "because": "page does not show 'Apple Music is rate limiting requests. Needle will retry automatically.'; it shows: 'Needle Listening journal Review history Connections @li"
+ },
+ {
+  "fault": "ignores the request pace",
+  "check": "failures.request_pace",
+  "rejected": true,
+  "because": "gaps [0.0005800724029541016, 0.00040912628173828125, 0.00035500526428222656]"
+ },
+ {
+  "fault": "accepts posts from other sites",
+  "check": "auth.cross_site_posts",
+  "rejected": true,
+  "because": "origin None gave 303"
+ },
+ {
+  "fault": "skips the sign-in state",
+  "check": "auth.sign_in_refused",
+  "rejected": true,
+  "because": "refusal went to /"
+ },
+ {
+  "fault": "links another person's return",
+  "check": "connect.last_connection_refused",
+  "rejected": true,
+  "because": "return without its cookie"
+ },
+ {
+  "fault": "switches accounts silently",
+  "check": "connect.last_connection_refused",
+  "rejected": true,
+  "because": "switching accounts went to /"
+ },
+ {
+  "fault": "stores credentials unencrypted",
+  "check": "connect.first_connection",
+  "rejected": true,
+  "because": "InvalidTag:  (harness.py:360)"
+ },
+ {
+  "fault": "disconnects without asking",
+  "check": "connect.disconnect",
+  "rejected": true,
+  "because": "needs confirmation"
+ },
+ {
+  "fault": "resumes where it left off",
+  "check": "review.pausing",
+  "rejected": true,
+  "because": "stored pause"
+ },
+ {
+  "fault": "skips the local check",
+  "check": "review.reviewing_without_history",
+  "rejected": true,
+  "because": "went to /?view=review"
+ },
+ {
+  "fault": "prints names as markup",
+  "check": "review.names_are_not_markup",
+  "rejected": true,
+  "because": "page contains '<script>alert'"
+ },
+ {
+  "fault": "shares without permission",
+  "check": "live.sharing_what_is_playing",
+  "rejected": true,
+  "because": "shared for ['sk-on', 'sk-off']"
+ },
+ {
+  "fault": "shows pictures from anywhere",
+  "check": "live.playback_from_last_fm",
+  "rejected": true,
+  "because": "cover"
+ },
+ {
+  "fault": "revives old calibration plays",
+  "check": "storage.old_data_file",
+  "rejected": true,
+  "because": "page contains 'held for review'"
+ },
+ {
+  "fault": "lets the file beat the environment",
+  "check": "operations.settings_file_and_shutdown",
+  "rejected": true,
+  "because": "the environment wins over the file"
+ },
+ {
+  "fault": "shows every table column on a phone",
+  "check": "layout.journal_table_folds",
+  "rejected": true,
+  "because": "1100px: ['Track', 'Artist', 'Album', 'Played']"
+ },
+ {
+  "fault": "keeps the rail on a phone",
+  "check": "layout.desktop_and_phone",
+  "rejected": true,
+  "because": "at 700px the rail sits on top"
+ },
+ {
+  "fault": "uses a different palette",
+  "check": "layout.colour_and_type",
+  "rejected": true,
+  "because": "day rail is rgb(91, 35, 51), expected #164c62"
+ },
+ {
+  "fault": "looks different",
+  "check": "visual.looks_like_the_reference",
+  "rejected": true,
+  "because": "looks different: landing-desktop (content 0.40, colour 0.00), landing-tablet (content 0.23, colour 0.00), landing-phone (content 0.33, colour 0.00), journal-des"
+ },
+ {
+  "fault": "spins for people who asked it not to",
+  "check": "layout.the_record",
+  "rejected": true,
+  "because": "motion reduce: spinning=True"
+ },
+ {
+  "fault": "asks while the tab is hidden",
+  "check": "layout.playback_refreshes_itself",
+  "rejected": true,
+  "because": "keeps asking while the tab is hidden"
+ },
+ {
+  "fault": "does not notice a blocked window",
+  "check": "musickit.apple_window_problems",
+  "rejected": true,
+  "because": "TimeoutError: Locator.wait_for: Timeout 8000ms exceeded."
+ }
+]

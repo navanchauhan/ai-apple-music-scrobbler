@@ -1,0 +1,101 @@
+{
+  "base_commit": "",
+  "base_tree": "sha256:5506b009008bf48eaa873b1b265945d3f5a635cf085c1e33956ec3976500b24c",
+  "build": {},
+  "candidate_commit": "",
+  "candidate_tree": "sha256:e75bed62d96aa3ecb6427f6902b28439a517cbee5569bbfda69a98801a0eef0a",
+  "changed": {
+    "program/needle": "added",
+    "program/run": "added"
+  },
+  "charter": "charter/receipt/v0",
+  "checks": [
+    {
+      "detail": "exit code 0",
+      "id": "public",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "auth",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "connect",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "detect",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "match",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "submit",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "review",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "failures",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "live",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "storage",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "operations",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "published",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "layout",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "musickit",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "visual",
+      "status": "passed"
+    }
+  ],
+  "claim": "sha256:06f1dd2a9173990a4309758c8b79c6f92e79c8e7033e5c848e80157e70ad98bc",
+  "claimed": "done",
+  "ignored": [],
+  "isolation": {
+    "extra_reads": [],
+    "mode": "local",
+    "note": "Fresh temporary copy per check and a reduced environment. Not isolated: checks can use the network and read or change any file this user can."
+  },
+  "oracle": {},
+  "order": "sha256:daefc09c5edd7aca314a6022adfb8883b2b9bb73ab321eaaede04500a3cbf5ff",
+  "verdict": "accepted",
+  "violations": []
+}
