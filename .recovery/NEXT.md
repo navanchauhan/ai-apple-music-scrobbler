@@ -1,6 +1,6 @@
 # Judging the next candidate
 
-This branch is prepared for one new candidate, which has not arrived. `pins.json` still names the accepted round 3. The branch `charter/needle-recovery`, at `d45ce8cb037ce3c8a9484f6260744fdda7b78fef`, stays as it is, with its receipts.
+**Result: the candidate `e1f31df` was judged by these rules and accepted, on all four machines. See [its results](receipts/e1f31df/README.md).** What follows is the procedure as published before it was judged; `pins.json` then named round 3. The branch `charter/needle-recovery`, at `d45ce8cb037ce3c8a9484f6260744fdda7b78fef`, stays as it is, with its receipts.
 
 The spec, the judge, its 79 checks and every tolerance stay the same.
 
@@ -49,7 +49,7 @@ The round 2 control may still fail its 14-day check by chance on a slow machine,
 ## Changes to the drill on this branch
 
 - The round 2 control has its own fixed commit. Before, it was read from the candidate's commit, so a new candidate could have replaced it.
-- The clock test is a new step. The original must pass it and round 2 must fail it. **Round 3 fails it too, so the drill on this branch does not pass until a fixed candidate is pinned.**
+- The clock test is a new step. The original must pass it and round 2 must fail it. Round 3 fails it too.
 - A candidate is fixed by the content and mode of every file in `program/`, so it does not need an archive beside it.
 
 ## An exposed local path

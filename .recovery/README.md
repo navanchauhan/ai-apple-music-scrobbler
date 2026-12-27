@@ -73,6 +73,8 @@ So keep a copy of this branch somewhere other than GitHub. `git bundle create ne
 
 ## Results on 27 December 2026
 
+**These are the results of round 3.** A repaired candidate has since passed on all four machines: [results](receipts/e1f31df/README.md).
+
 | Machine | The rebuild | The whole drill |
 | --- | --- | --- |
 | This project's Mac, 12 processors, from a fresh public clone | 79 of 79, twice | **Passed, complete** ([receipt](receipts/mac.json)) |

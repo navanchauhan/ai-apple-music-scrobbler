@@ -1,0 +1,233 @@
+{
+ "receipt": "needle/recovery-drill/v1",
+ "verdict": "passed",
+ "complete": true,
+ "left_out": [],
+ "finished": "2026-12-27T22:04:41+00:00",
+ "machine": {
+  "system": "Darwin",
+  "release": "27.0.0",
+  "processor": "arm64",
+  "cpus": 12,
+  "python": "3.13.7"
+ },
+ "run_by": "someone's own machine",
+ "drill": "c1a8b20f3aed7866e961676c8f837b8c708a6af077d7e0e1d8d64ee1b59851a5",
+ "pins": "fc67ce682ba627b7a06bfa6427b5d3b878a899cee7a9673bdb46061ccfa1d290",
+ "steps": [
+  {
+   "step": "packages match their digests",
+   "passed": true,
+   "seconds": 0.0,
+   "needle-spec.tar.gz": {
+    "sha256": "2582a4c6696dfb6915830c9b53dff34b0dbcdbbf309f6f35f159b17f90e51294",
+    "files": 42
+   },
+   "needle-judge.tar.gz": {
+    "sha256": "835bfe04c6febc2f35294bc469be4451afa365ad57ad687f2f8fbcc57b15d55a",
+    "files": 59
+   }
+  },
+  {
+   "step": "fresh clone has the pinned commits",
+   "passed": true,
+   "seconds": 0.9,
+   "commits": {
+    "original": "96ff7e354f501ce2193c995de174189c2f3cfc1a",
+    "spec": "821c8617eda7feb46398e42feaac72f44b984ffd",
+    "candidate": "e1f31df3bc2a02afadbe19d3e26a7e63f63b13b7"
+   }
+  },
+  {
+   "step": "program under test",
+   "passed": true,
+   "seconds": 0.2,
+   "commit": "e1f31df3bc2a02afadbe19d3e26a7e63f63b13b7",
+   "files": 31,
+   "sha256": "53890a788cf1fde08f2ef7ab474b521594862afd19ebe387624fcb0d74917682",
+   "shares_history_with_original": false
+  },
+  {
+   "step": "tools from fixed digests",
+   "passed": true,
+   "seconds": 7.7,
+   "python": "3.13.7",
+   "judge_hidden_from_program": true,
+   "browser": "Chrome 159.0.8154.113",
+   "network": "blocked for the program by sandbox-exec",
+   "locks": {
+    "judge": "f64eb45bd5d3693bd659e8e4fd29318700463c871b737154b0190458b8d4fe88",
+    "program": "e678df12fdf5484ab7446003ff1b7fe5d54000af92a1c536a0aa49c15fe645cf"
+   }
+  },
+  {
+   "step": "no text of the original or the judge in the program",
+   "passed": true,
+   "seconds": 1.8,
+   "runs_of_30_tokens_or_more": 0,
+   "longest_run": 28,
+   "for_example": [
+    "program/kit.js: | iPod / . test ( navigator . userAgent ) | | ( navigator . platform = = = & & navigator . maxTouchPoints > 1 ) ;  (also in public/music.js)"
+   ],
+   "could_not_read": [],
+   "compared_with": [
+    "judge",
+    "original"
+   ]
+  },
+  {
+   "step": "candidate passes every check",
+   "passed": true,
+   "seconds": 31.1,
+   "seed": "ea55c510bc9fdf07",
+   "checks_passed": 79
+  },
+  {
+   "step": "candidate passes again, with new data",
+   "passed": true,
+   "seconds": 31.1,
+   "seed": "7f159f8f22b5361a",
+   "checks_passed": 79
+  },
+  {
+   "step": "hollow program is refused",
+   "passed": true,
+   "seconds": 40.4,
+   "seed": "4ebcd2bedddd640d",
+   "checks_passed": 1,
+   "accepted": [
+    "storage.another_secret_cannot_read_it"
+   ]
+  },
+  {
+   "step": "packages follow from the public commit",
+   "passed": true,
+   "seconds": 0.6,
+   "same_contents": true,
+   "same_compressed_bytes": true
+  },
+  {
+   "step": "damaged archives are refused",
+   "passed": true,
+   "seconds": 0.0,
+   "refused": [
+    "one changed bit",
+    "path leading out",
+    "absolute path",
+    "link",
+    "repeated name",
+    "file outside program/"
+   ]
+  },
+  {
+   "step": "known-bad program is refused for its two faults",
+   "passed": true,
+   "seconds": 31.1,
+   "seed": "b650345fbebeb4cf",
+   "checks_passed": 77,
+   "failures": [
+    "musickit.apple_window_problems",
+    "review.manual_check"
+   ]
+  },
+  {
+   "step": "original builds from its pinned source",
+   "passed": true,
+   "seconds": 1.0,
+   "go": "go1.26.4",
+   "as_pinned": true,
+   "binary": "4087406097ed8749517969e21de0592018e780efe255a28e526102a21df6aa03"
+  },
+  {
+   "step": "original passes every check",
+   "passed": true,
+   "seconds": 30.3,
+   "seed": "ce107be4b34bf973",
+   "checks_passed": 79
+  },
+  {
+   "step": "period asked of Last.fm stays fixed",
+   "passed": true,
+   "seconds": 4.9,
+   "seconds_beyond_14_days": {
+    "original": [
+     0,
+     0,
+     0
+    ],
+    "candidate": [
+     0,
+     0,
+     0
+    ],
+    "known-bad": [
+     0,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "step": "database goes to the program and back, first time",
+   "passed": true,
+   "seconds": 91.5,
+   "scenarios_passed": {
+    "through_the_original": 4,
+    "through_the_candidate": 4
+   },
+   "damaged_files_noticed": 4
+  },
+  {
+   "step": "database goes to the program and back, second time",
+   "passed": true,
+   "seconds": 91.5,
+   "scenarios_passed": {
+    "through_the_original": 4,
+    "through_the_candidate": 4
+   },
+   "damaged_files_noticed": 4
+  },
+  {
+   "step": "shared pace towards Apple",
+   "passed": true,
+   "seconds": 167.3,
+   "seconds_measured": {
+    "original": {
+     "spacing_before": 0.2,
+     "first_wait": 30.2,
+     "spacing_after_limit": 0.4,
+     "spacing_after_good_minute": 0.2,
+     "second_wait": 30.18
+    },
+    "candidate": {
+     "spacing_before": 0.2,
+     "first_wait": 30.11,
+     "spacing_after_limit": 0.4,
+     "spacing_after_good_minute": 0.2,
+     "second_wait": 30.22
+    },
+    "known-bad": {
+     "spacing_before": 0.21,
+     "first_wait": 30.12,
+     "spacing_after_limit": 0.21,
+     "spacing_after_good_minute": 0.21,
+     "second_wait": 60.07
+    }
+   },
+   "known_bad_refused_for": [
+    "spacing_after_limit",
+    "second_wait"
+   ]
+  },
+  {
+   "step": "nothing changed the program",
+   "passed": true,
+   "seconds": 0.0
+  }
+ ],
+ "not_shown": [
+  "Real Apple Music, Last.fm or WorkOS",
+  "That the original may be deleted",
+  "Who ran this: the receipt is not signed"
+ ]
+}
