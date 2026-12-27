@@ -15,12 +15,8 @@
    "files": 59
   }
  },
- "candidate_archive": {
-  "path": "round-3.tar.gz",
-  "sha256": "ecc2337a9dbd96447554e467d242fb5946977bfeff8736f52d177a295a6c8512",
-  "files": 31
- },
  "known_bad": {
+  "commit": "f17bdbab7d4afca657536ffccde82b2cf0921a2e",
   "path": "round-2/round-2.tar.gz",
   "sha256": "1a7e7a4cb1f493852d854353c61248c250f32acf34dd5aa44e75b0da24ecb44b",
   "files": 30,
@@ -37,11 +33,23 @@
   "pace.py": {
    "path": ".evidence/spec-3/probes/pace.py",
    "sha256": "8ab04c02cec8cbed30a36a6fc2c2a3e3e2d500f7faf9109d253dea0e2173b4a6"
+  },
+  "window.py": {
+   "path": ".recovery/window.py",
+   "sha256": "687de1c486bbd6583da210cdc32770d811b08e758940ec5cd6263a6c2311c90e"
   }
  },
  "checks": 79,
  "go": "1.26.4",
  "hollow_may_pass": [
   "storage.another_secret_cannot_read_it"
- ]
+ ],
+ "candidate_program": {
+  "files": 31,
+  "sha256": "ca47fab54f6b09f8b1c9fc624da9fa31719faa7e8ff41477efdc9390ab645e8a"
+ },
+ "accepted": {
+  "commit": "f17bdbab7d4afca657536ffccde82b2cf0921a2e",
+  "result": "79 of 79, round 3"
+ }
 }

@@ -2,13 +2,13 @@
 name: Recovery drill
 on:
   push:
-    branches: [charter/needle-recovery]
-    paths: ['.recovery/**', '.github/workflows/recovery-drill.yml', '!.recovery/README.md', '!.recovery/receipts/**']
+    branches: [charter/needle-recovery-next]
+    paths: ['.recovery/pins.json']  # only when a candidate is pinned
 permissions:
   contents: read
 concurrency:
-  group: recovery-drill
-  cancel-in-progress: true
+  group: recovery-drill-next
+  cancel-in-progress: false
 jobs:
   drill:
     strategy:

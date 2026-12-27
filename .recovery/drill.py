@@ -3,6 +3,7 @@
 
     drill.py run  [--work DIR] [--program DIR] [--without-original] [--quick] [--source URL]
     drill.py kit  DIR        write what a rebuilder may see, and nothing else
+    drill.py pin  COMMIT     fix a new candidate by its full commit id, without running it
 
 Only the standard library is needed here; everything else is installed from lists with fixed digests. No real service is contacted.
 Exit codes: 0 every step passed, 1 a step failed, 2 the drill itself could not run.
@@ -105,6 +106,26 @@ def shared(files, known, allowed, length=30):
                    if run in source and run not in open_text and len(set(run)) > length // 2})
 
 
+def delivered(git, commit):
+    """program/ exactly as a commit holds it: {path: (mode, data)}. Nothing is run or checked out."""
+    found = {}
+    for row in git("ls-tree", "-r", "-z", commit, "--", "program").decode().split("\0")[:-1]:
+        (mode, kind, blob), name = row.split("\t")[0].split(), row.split("\t")[1]
+        need(kind == "blob" and mode in ("100644", "100755"), f"{name}: links and submodules are not allowed")
+        need("\\" not in name and posixpath.normpath(name) == name and name.lower() not in {n.lower() for n in found}, f"{name}: unsafe or repeated path")
+        found[name] = (mode, git("cat-file", "blob", blob))
+    need(found.get("program/run", ("",))[0] == "100755", "program/run is missing or cannot be started")
+    if "program/SHA256SUMS" in found:
+        lines = [line.split(None, 1) for line in found["program/SHA256SUMS"][1].decode().splitlines() if line]
+        need({n.lstrip("*").removeprefix("./"): d for d, n in lines} == {n[8:]: digest(d) for n, (_, d) in found.items() if n != "program/SHA256SUMS"},
+             "SHA256SUMS does not match the files")
+    return found
+
+
+def manifest(files):
+    return {"files": len(files), "sha256": digest(json.dumps({n: [m, digest(d)] for n, (m, d) in sorted(files.items())}).encode())}
+
+
 class Drill:
     def __init__(self, options):
         self.options, self.steps = options, []
@@ -159,6 +180,8 @@ class Drill:
 
     def fetch(self):
         self.command("clone", "git", "clone", "--quiet", "--no-checkout", self.options.source, self.repo)
+        if subprocess.run(["git", "-C", str(self.repo), "cat-file", "-e", PINS["candidate"]], capture_output=True).returncode:
+            self.git("fetch", "--quiet", "origin", PINS["candidate"])  # by its id, so it need not be on a branch
         for name in ("original", "spec", "candidate"):
             need(self.git("cat-file", "-t", PINS[name]).strip() == b"commit", f"{name}: {PINS[name]} is missing")
         return {"commits": {n: PINS[n] for n in ("original", "spec", "candidate")}}
@@ -173,18 +196,17 @@ class Drill:
         return {"same_contents": True, "same_compressed_bytes": all(digest((out / n).read_bytes()) == p["sha256"] for n, p in PINS["packages"].items())}
 
     def candidate(self):
-        pin = PINS["candidate_archive"]
-        files = members(pinned(self.git("show", f"{PINS['candidate']}:{pin['path']}"), pin, pin["path"]), "program/")
-        need(len(files) == pin["files"], f"{len(files)} files")
-        need(files == {n: d for n, d in self.tree(PINS["candidate"]).items() if n.startswith("program/")}, "program/ on the branch is not the archive")
-        listed = dict(reversed(line.split("  ./")) for line in files["program/SHA256SUMS"].decode().split("\n") if line)
-        need(listed == {n[8:]: digest(d) for n, d in files.items() if n != "program/SHA256SUMS"}, "SHA256SUMS does not match")
-        history = subprocess.run(["git", "-C", str(self.repo), "merge-base", PINS["original"], PINS["candidate"]], capture_output=True)
-        need(history.returncode == 1, "the candidate shares history with the original")
-        self.program_files = files
-        write(files, self.work / "candidate")
+        files = delivered(self.git, PINS["candidate"])
+        need(manifest(files) == PINS["candidate_program"], f"program/ is {manifest(files)}, expected {PINS['candidate_program']}")
+        for name in ("original", "spec"):
+            history = subprocess.run(["git", "-C", str(self.repo), "merge-base", PINS[name], PINS["candidate"]], capture_output=True)
+            need(history.returncode == 1, f"the candidate shares history with the {name}")
+        self.program_files = {n: d for n, (_, d) in files.items()}
+        write(self.program_files, self.work / "candidate")
+        for name, (mode, _) in files.items():
+            (self.work / "candidate" / name).chmod(int(mode[-3:], 8))
         self.app = self.work / "candidate/program/run"
-        return {"archive": pin["sha256"], "files": len(files), "shares_history_with_original": False}
+        return {"commit": PINS["candidate"], **PINS["candidate_program"], "shares_history_with_original": False}
 
     def given(self):
         folder = Path(self.options.program).resolve()
@@ -313,7 +335,7 @@ class Drill:
     def controls(self):
         """The known-bad program, and archives that must be refused before anything in them runs."""
         pin = PINS["known_bad"]
-        write(members(pinned(self.git("show", f"{PINS['candidate']}:{pin['path']}"), pin, pin["path"]), "program/"), self.work / "known-bad")
+        write(members(pinned(self.git("show", f"{pin['commit']}:{pin['path']}"), pin, pin["path"]), "program/"), self.work / "known-bad")
         good, refused = (HERE / "packages/needle-spec.tar.gz").read_bytes(), []
         flipped = bytearray(good)
         flipped[len(flipped) // 2] ^= 1
@@ -365,6 +387,14 @@ class Drill:
         need([rows[n]["status"] for n in ("original", "candidate", "known-bad")] == ["passed", "passed", "failed"], json.dumps(rows)[:900])
         return {"seconds_measured": {n: r["measured"] for n, r in rows.items()}, "known_bad_refused_for": rows["known-bad"]["outside"]}
 
+    def window(self):
+        known = self.work / "known-bad/program/run"
+        done = self.command("window", *self.inside(), self.python, self.probe("window.py"), self.judge, f"original={self.original}", f"candidate={self.app}", f"known-bad={known}",
+                            env=self.env, allowed=(0, 1))
+        rows = {r["program"]: r for r in map(json.loads, done.stdout.splitlines())}
+        need([rows[n]["status"] for n in ("original", "candidate", "known-bad")] == ["passed", "passed", "failed"], json.dumps(rows)[:900])
+        return {"seconds_beyond_14_days": {n: r["seconds_beyond_14_days"] for n, r in rows.items()}}
+
     # 4. All of it
 
     def run(self):
@@ -385,6 +415,7 @@ class Drill:
                 if self.step("original builds from its pinned source", self.build_original):
                     self.step("original passes every check", self.accepts("original", self.original))
                     if not o.quick:
+                        self.step("period asked of Last.fm stays fixed", self.window)
                         slow = {"database goes to the program and back, first time": self.switchback(1), "database goes to the program and back, second time": self.switchback(2), "shared pace towards Apple": self.pace}
                         with ThreadPoolExecutor(1 if (os.cpu_count() or 1) < 4 else 3) as pool:  # they mostly wait
                             list(pool.map(lambda s: self.step(*s), slow.items()))
@@ -430,6 +461,31 @@ def kit(folder):
     return 0
 
 
+def pin(commit, source):
+    """Fix a new candidate. Only a full commit id is taken, since a branch or tag can move. Nothing of the candidate is run."""
+    need(re.fullmatch(r"[0-9a-f]{40}", commit), "give the full commit id of 40 characters, not a branch, a tag or a short id")
+    with tempfile.TemporaryDirectory() as folder:
+        def git(*args, code=(0,)):
+            done = subprocess.run(["git", "-C", folder, *args], capture_output=True)
+            need(done.returncode in code, f"git {args[0]}: {done.stderr.decode().strip()[-300:]}")
+            return done.stdout
+        git("clone", "--quiet", "--no-checkout", source, ".")
+        if subprocess.run(["git", "-C", folder, "cat-file", "-e", commit], capture_output=True).returncode:
+            git("fetch", "--quiet", "origin", commit)
+        need(git("cat-file", "-t", commit).strip() == b"commit", f"{commit} is not a commit")
+        for name in ("original", "spec"):
+            need(not git("merge-base", PINS[name], commit, code=(0, 1)), f"the candidate shares history with the {name}")
+        files, before = delivered(git, commit), delivered(git, PINS["accepted"]["commit"])
+        changed = sorted(n for n in files.keys() | before.keys() if files.get(n) != before.get(n))
+        print(f"{commit}: {manifest(files)}\nAgainst the accepted {PINS['accepted']['commit'][:7]}, {len(changed)} files differ. Read them before running anything:")
+        print(git("diff", "--stat", "--no-ext-diff", "--no-textconv", PINS["accepted"]["commit"], commit, "--", "program").decode())
+        (HERE / "candidate.diff").write_bytes(git("diff", "--no-ext-diff", "--no-textconv", PINS["accepted"]["commit"], commit, "--", "program"))
+    PINS.update(candidate=commit, candidate_program=manifest(files))
+    (HERE / "pins.json").write_text(json.dumps(PINS, indent=1) + "\n")
+    print("pins.json now names this commit. The changes are in .recovery/candidate.diff, which git ignores.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -441,8 +497,13 @@ def main():
     run.add_argument("--source", default=PINS["repository"], help="repository, or a copy or bundle of it")
     run.add_argument("--jobs", type=int, default=6, help="checks at a time")
     commands.add_parser("kit", help="write a rebuilder's folder").add_argument("folder")
+    fix = commands.add_parser("pin", help="fix a new candidate by its commit id")
+    fix.add_argument("commit")
+    fix.add_argument("--source", default=PINS["repository"], help="repository, or a copy or bundle of it")
     options = parser.parse_args()
     try:
+        if options.command == "pin":
+            return pin(options.commit, options.source)
         return kit(options.folder) if options.command == "kit" else Drill(options).run()
     except Failed as error:
         print(f"cannot run: {error}", file=sys.stderr)
