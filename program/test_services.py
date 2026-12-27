@@ -87,4 +87,53 @@ class Providers(unittest.TestCase):
                     self.assertEqual(app.backoff,wait)
                     self.assertEqual(app.apple_delay,spacing)
                     clock[0]=app.block
+    def test_pacing_uses_deadlines_and_discards_missed_slots(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            app=App(dict(DATA_DIR=folder,APPLE_REQUESTS_PER_SECOND='5'))
+            clock=[0.];lateness=[.12];requests=[]
+            def sleep(seconds):clock[0]+=seconds+lateness[0]
+            def request(*args,**kwargs):
+                requests.append((clock[0],kwargs['headers']['Music-User-Token']))
+                return 200,{'data':[]},{}
+            with patch('services.time.monotonic',side_effect=lambda:clock[0]),patch('services.time.sleep',side_effect=sleep),patch.object(app,'jwt',return_value='fake'),patch.object(app,'request',side_effect=request):
+                for i in range(5):app.apple('synthetic-'+str(i%2))
+                for actual,expected in zip([t for t,_ in requests],[0,.32,.52,.72,.92]):
+                    self.assertAlmostEqual(actual,expected)
+                self.assertEqual([token for _,token in requests],['synthetic-0','synthetic-1','synthetic-0','synthetic-1','synthetic-0'])
+                # A suspension across several slots must not create a backlog.
+                lateness[0]=1.
+                app.apple('synthetic-0')
+                missed=clock[0]
+                lateness[0]=0.
+                app.apple('synthetic-1')
+                self.assertAlmostEqual(clock[0]-missed,.2)
+                clock[0]+=3
+                app.apple('synthetic-0')
+                idle=clock[0]
+                app.apple('synthetic-1')
+                self.assertAlmostEqual(clock[0]-idle,.2)
+
+    def test_history_rollover_uses_one_snapshot_for_all_pages_and_matching(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            app=App(dict(DATA_DIR=folder,LASTFM_HISTORY_MODE='required'))
+            t=1800000000;clock=[t];calls=[]
+            p=play(dict(Title='Invented boundary',Artist='Synthetic ensemble',Seconds=180,Time=t-14*DAY+1,Decision='Estimated play'))
+            r=record(dict(Username='synthetic',Last=seal(app.key,'invented','listener/last'),Window=[dict(p)],Pending=[dict(p)]))
+            def last(method,fields,*args):
+                self.assertEqual(method,'user.getRecentTracks')
+                calls.append(dict(fields))
+                clock[0]+=1 # Wall clock crosses the boundary between pages.
+                track=[dict(name=p['Title'],artist={'#text':p['Artist']},date={'uts':str(p['Time'])})] if fields['page']==2 else []
+                return dict(recenttracks={'@attr':{'totalPages':'2'},'track':track})
+            with patch('services.now',side_effect=lambda:clock[0]),patch.object(app,'last',side_effect=last):
+                app.compare_stored('listener',r,t)
+                self.assertEqual(r['Window'][0]['Status'],'Already counted')
+                self.assertEqual([(q['from'],q['to'],q['page']) for q in calls],[(t-14*DAY,t,1),(t-14*DAY,t,2)])
+                clock[0]=t;calls.clear();r['Ledger']=[];r['Window']=[dict(p)]
+                app.submit('listener',r)
+                self.assertFalse(r['Pending'])
+                self.assertTrue(r['Window'][0]['Done'])
+                self.assertEqual(r['Total'],0)
+                self.assertEqual([(q['from'],q['to'],q['page']) for q in calls],[(t-14*DAY,t,1),(t-14*DAY,t,2)])
+
 if __name__=='__main__':unittest.main()
