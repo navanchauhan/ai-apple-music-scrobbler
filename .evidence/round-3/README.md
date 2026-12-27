@@ -85,6 +85,10 @@ The builder sent 19 files; the other 12 are published files from the spec packag
 
 Its own 10 Python tests and its MusicKit test pass. Nothing in it recognises the judge.
 
+## Making the packages again
+
+`export.py` still gives the published version 3 packages, byte for byte, on Python 3.9.6 and 3.13.7. On Python 3.15.2 the files inside are the same, but the compressed package is not, so its digest differs. `export.py` says the bytes are always the same; that holds only for the same way of compressing. The judge was left as it is.
+
 ## Not shown
 
 - **Real services.** Apple Music, Last.fm and WorkOS were stand-ins throughout.
