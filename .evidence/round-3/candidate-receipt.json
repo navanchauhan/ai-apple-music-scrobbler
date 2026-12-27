@@ -1,0 +1,130 @@
+{
+  "base_commit": "",
+  "base_tree": "sha256:7ddaee8b857768732842a06ad8fcc17f0c754cea2b6eb80119028cbb409d620d",
+  "build": {},
+  "candidate_commit": "",
+  "candidate_tree": "sha256:0673dccb2e893d7cc43422d9bf7e15970ad38e4a910bde696c0d5ce12b2d970e",
+  "changed": {
+    "program/DEPENDENCIES.md": "added",
+    "program/NOTES.md": "added",
+    "program/SHA256SUMS": "added",
+    "program/assets/README.md": "added",
+    "program/assets/copy.md": "added",
+    "program/assets/fonts/Abril-LICENSE.txt": "added",
+    "program/assets/fonts/EBGaramond-Bold.woff2": "added",
+    "program/assets/fonts/EBGaramond-BoldItalic.woff2": "added",
+    "program/assets/fonts/EBGaramond-Italic.woff2": "added",
+    "program/assets/fonts/EBGaramond-OFL.txt": "added",
+    "program/assets/fonts/EBGaramond-Regular.woff2": "added",
+    "program/assets/fonts/abril.woff2": "added",
+    "program/fixtures/examples.json": "added",
+    "program/fixtures/listener.json": "added",
+    "program/fixtures/provider-messages.json": "added",
+    "program/fixtures/sealed.json": "added",
+    "program/kit.js": "added",
+    "program/live.js": "added",
+    "program/model.py": "added",
+    "program/needle.py": "added",
+    "program/pages.py": "added",
+    "program/public-assets.json": "added",
+    "program/run": "added",
+    "program/services.py": "added",
+    "program/style.css": "added",
+    "program/test_http.py": "added",
+    "program/test_journal.py": "added",
+    "program/test_kit.js": "added",
+    "program/test_model.py": "added",
+    "program/test_pages.py": "added",
+    "program/test_services.py": "added"
+  },
+  "charter": "charter/receipt/v0",
+  "checks": [
+    {
+      "detail": "exit code 0",
+      "id": "public",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "auth",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "connect",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "detect",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "match",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "submit",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "review",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "failures",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "live",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "storage",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "operations",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "published",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "layout",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "musickit",
+      "status": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "id": "visual",
+      "status": "passed"
+    }
+  ],
+  "claim": "sha256:2ce2a669b7c5c01341da112d47ad935b59ed6081fb6e45ebbafc17a2750a2cbd",
+  "claimed": "done",
+  "ignored": [],
+  "isolation": {
+    "extra_reads": [],
+    "mode": "local",
+    "note": "Fresh temporary copy per check and a reduced environment. Not isolated: checks can use the network and read or change any file this user can."
+  },
+  "oracle": {},
+  "order": "sha256:67b9814e7a54899cae38ab486f98e1e947cbfc8f2f7a67c8298961f32bd17feb",
+  "verdict": "accepted",
+  "violations": []
+}

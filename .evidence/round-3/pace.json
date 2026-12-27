@@ -1,0 +1,51 @@
+{
+ "requests_per_second": 5,
+ "tolerances_in_seconds": {
+  "spacing_before": [
+   0.18,
+   0.28
+  ],
+  "first_wait": [
+   29.5,
+   34
+  ],
+  "spacing_after_limit": [
+   0.36,
+   0.56
+  ],
+  "spacing_after_good_minute": [
+   0.18,
+   0.28
+  ],
+  "second_wait": [
+   29.5,
+   34
+  ]
+ },
+ "results": [
+  {
+   "program": "original",
+   "measured": {
+    "spacing_before": 0.2,
+    "first_wait": 30.21,
+    "spacing_after_limit": 0.4,
+    "spacing_after_good_minute": 0.2,
+    "second_wait": 30.04
+   },
+   "outside": [],
+   "status": "passed"
+  },
+  {
+   "program": "candidate",
+   "measured": {
+    "spacing_before": 0.21,
+    "first_wait": 30.18,
+    "spacing_after_limit": 0.41,
+    "spacing_after_good_minute": 0.21,
+    "second_wait": 30.09
+   },
+   "outside": [],
+   "status": "passed"
+  }
+ ]
+}

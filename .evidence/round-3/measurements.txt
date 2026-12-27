@@ -1,0 +1,101 @@
+# spec-3/probes/measure.py
+original | library_cannot_load | new: Connect, disabled; 9 seconds later: Connect, disabled; old: Reconnect, disabled; 9 seconds later: Reconnect, disabled
+candidate | library_cannot_load | new: Connect, disabled; 9 seconds later: Connect, disabled; old: Reconnect, disabled; 9 seconds later: Reconnect, disabled
+original | other_failures | Try again, enabled
+candidate | other_failures | Try again, enabled
+original | recovery | usual 0.2s, 1st limit: nothing sent before 30s: True, spacing 0.4s, 2nd limit: nothing sent before 60s: True, spacing 0.8s, after good minute 1: 0.4s, after good minute 2: 0.2s, new limit: nothing sent before 30s: True, spacing 0.4s
+candidate | recovery | usual 0.2s, 1st limit: nothing sent before 30s: True, spacing 0.4s, 2nd limit: nothing sent before 60s: True, spacing 0.8s, after good minute 1: 0.4s, after good minute 2: 0.2s, new limit: nothing sent before 30s: True, spacing 0.4s
+original | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:49 PM · Checks about every 10 seconds Sync now Pause syn'; next request 61s after the limit; then problem '', next in 10s
+candidate | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:49 PM · Checks about every 10 seconds Sync now Pause syn'; next request 30s after the limit; then problem '', next in 10s
+original | apple_while_paused | goes to /; reads 1; saved token fresh; fields changed ['Apple', 'Checked']; paused True; Head None; page says Paused True; further reads in 12s 0; refused permission /?view=connections&notice=music-denied; no token /?view=connections&notice=music-token; after resuming: first play True, queue 0, sent 0, '', next in 10s
+candidate | apple_while_paused | goes to /; reads 1; saved token fresh; fields changed ['Apple']; paused True; Head None; page says Paused True; further reads in 12s 0; refused permission /?view=connections&notice=music-denied; no token /?view=connections&notice=music-token; after resuming: first play True, queue 0, sent 0, '', next in 10s
+original | long_names |
+    900px Recent scrobbles: [width, row height, cut off, line boxes] [[410, 90, False, 4], [410, 94, False, 4], [410, 90, False, 4], [410, 94, False, 4], [410, 69, False, 3]]; album shown once: 1; last cell [159, 90, False, 1]; sideways scroll False
+    900px Compared plays: [width, row height, cut off, line boxes] [[228, 70, False, 3], [228, 145, False, 6], [228, 118, False, 5], [228, 145, False, 6], [228, 70, False, 2]]; album shown once: 0; last cell [199, 70, False, 1]; sideways scroll False
+    390px Recent scrobbles: [width, row height, cut off, line boxes] [[250, 112, False, 5], [250, 140, False, 6], [250, 112, False, 5], [250, 165, False, 6], [250, 90, False, 4]]; album shown once: 1; last cell [97, 112, False, 2]; sideways scroll False
+    390px Compared plays: [width, row height, cut off, line boxes] [[191, 102, False, 3], [191, 177, False, 6], [191, 174, False, 6], [191, 202, False, 7], [191, 102, False, 2]]; album shown once: 0; last cell [347, 102, False, 1]; sideways scroll False
+    320px Recent scrobbles: [width, row height, cut off, line boxes] [[205, 134, False, 6], [205, 165, False, 7], [205, 134, False, 6], [205, 165, False, 7], [205, 90, False, 4]]; album shown once: 1; last cell [80, 134, False, 2]; sideways scroll False
+    320px Compared plays: [width, row height, cut off, line boxes] [[157, 126, False, 4], [157, 202, False, 6], [157, 197, False, 7], [157, 251, False, 9], [157, 151, False, 5]]; album shown once: 0; last cell [285, 126, False, 1]; sideways scroll False
+candidate | long_names |
+    900px Recent scrobbles: [width, row height, cut off, line boxes] [[409, 95, False, 4], [409, 97, False, 4], [409, 95, False, 4], [409, 97, False, 4], [409, 71, False, 3]]; album shown once: 1; last cell [159, 95, False, 1]; sideways scroll False
+    900px Compared plays: [width, row height, cut off, line boxes] [[227, 69, False, 3], [227, 121, False, 5], [227, 114, False, 5], [227, 147, False, 6], [227, 69, False, 3]]; album shown once: 0; last cell [199, 69, False, 1]; sideways scroll False
+    390px Recent scrobbles: [width, row height, cut off, line boxes] [[250, 118, False, 5], [250, 146, False, 6], [250, 118, False, 5], [250, 172, False, 7], [250, 95, False, 4]]; album shown once: 1; last cell [97, 118, False, 2]; sideways scroll False
+    390px Compared plays: [width, row height, cut off, line boxes] [[208, 107, False, 3], [208, 184, False, 6], [208, 154, False, 5], [208, 184, False, 6], [208, 107, False, 3]]; album shown once: 0; last cell [347, 107, False, 1]; sideways scroll False
+    320px Recent scrobbles: [width, row height, cut off, line boxes] [[205, 142, False, 6], [205, 172, False, 7], [205, 142, False, 6], [205, 172, False, 7], [205, 95, False, 4]]; album shown once: 1; last cell [80, 142, False, 2]; sideways scroll False
+    320px Compared plays: [width, row height, cut off, line boxes] [[171, 107, False, 3], [171, 210, False, 7], [171, 178, False, 6], [171, 210, False, 7], [171, 133, False, 4]]; album shown once: 0; last cell [285, 107, False, 1]; sideways scroll False
+original | sync_and_held | sync goes to /; page says '1 held for review. ', link True
+candidate | sync_and_held | sync goes to /; page says '1 held for review. ', link True
+original | shown_interval | {'recent, sync failed': '10 seconds', 'recent, queued play': '10 seconds', 'recent, rate limited': '10 seconds', 'old, rate limited': '60 minutes', 'old, sync failed': '60 minutes'}
+candidate | shown_interval | {'recent, sync failed': '10 seconds', 'recent, queued play': '10 seconds', 'recent, rate limited': '10 seconds', 'old, rate limited': '60 minutes', 'old, sync failed': '60 minutes'}
+original | actions_when_apple_fails |
+    refused scan: ('/?notice=failed', 'Reconnect Apple Music', 1, 0)
+    refused import: ('/?notice=added', '', 0, 2)
+    refused sync: ('/', 'Reconnect Apple Music', 1, 0)
+    refused resume: ('/', 'Reconnect Apple Music', 1, 0)
+    broken scan: ('/?notice=failed', '', 1, 0)
+    broken import: ('/?notice=added', '', 0, 2)
+    broken sync: ('/', 'Sync failed. Needle will', 1, 0)
+    broken resume: ('/', 'Sync failed. Needle will', 1, 0)
+    limited scan: ('/?notice=failed', '', 1, 0)
+    waiting scan: ('/?notice=failed', '', 0, 0)
+    waiting import: ('/?notice=added', '', 0, 2)
+    waiting sync: ('/', 'Apple Music is rate limi', 0, 0)
+    waiting resume: ('/', 'Apple Music is rate limi', 0, 0)
+candidate | actions_when_apple_fails |
+    refused scan: ('/?notice=failed', 'Reconnect Apple Music', 1, 0)
+    refused import: ('/?notice=added', '', 0, 2)
+    refused sync: ('/', 'Reconnect Apple Music', 1, 0)
+    refused resume: ('/', 'Reconnect Apple Music', 1, 0)
+    broken scan: ('/?notice=failed', '', 1, 0)
+    broken import: ('/?notice=added', '', 0, 2)
+    broken sync: ('/', 'Sync failed. Needle will', 1, 0)
+    broken resume: ('/', 'Sync failed. Needle will', 1, 0)
+    limited scan: ('/?notice=failed', '', 1, 0)
+    waiting scan: ('/?notice=failed', '', 0, 0)
+    waiting import: ('/?notice=added', '', 0, 2)
+    waiting sync: ('/', 'Apple Music is rate limi', 0, 0)
+    waiting resume: ('/', 'Apple Music is rate limi', 0, 0)
+
+# spec-3/probes/measure.py, five limits in a row
+original | ladder | usual 0.2s, limit 1: nothing before 30s: True, then spacing 0.4s, limit 2: nothing before 60s: True, then spacing 0.8s, limit 3: nothing before 120s: True, then spacing 1.6s, limit 4: nothing before 240s: True, then spacing 3.2s, limit 5: nothing before 480s: True, then spacing 3.2s
+candidate | ladder | usual 0.2s, limit 1: nothing before 30s: True, then spacing 0.4s, limit 2: nothing before 60s: True, then spacing 0.8s, limit 3: nothing before 120s: True, then spacing 1.6s, limit 4: nothing before 240s: True, then spacing 3.2s, limit 5: nothing before 480s: True, then spacing 3.2s
+
+# round-2/probes/extra.py
+original | first_interval | next check after connecting: 10s; page: ' 12:53 PM · Checks about every 10 seconds Sync now Pause syn'
+candidate | first_interval | next check after connecting: 10s; page: ' 12:53 PM · Checks about every 10 seconds Sync now Pause syn'
+original | overlap_interval | after losing the place: 10s
+candidate | overlap_interval | after losing the place: 10s
+original | from_start_past_the_interval | sent once after 25s
+candidate | from_start_past_the_interval | sent once after 21s
+original | older_play_order | newest first: True
+candidate | older_play_order | newest first: True
+original | bad_signing_key | Unavailable: True; 'Check the Apple Music signing key.': True
+candidate | bad_signing_key | Unavailable: True; 'Check the Apple Music signing key.': True
+original | theme_from_own_page | its own button returns to /demo?scan=1&view=review
+candidate | theme_from_own_page | its own button returns to /demo?view=review&scan=1
+original | dismiss_paused | dismiss while paused: /?notice=failed
+candidate | dismiss_paused | dismiss while paused: /?view=review&scan=1
+original | links | journal links to review: True; connections links to review: True
+candidate | links | journal links to review: True; connections links to review: True
+original | connect_apple_while_paused | connecting Apple Music while paused goes to /; still paused: True
+candidate | connect_apple_while_paused | connecting Apple Music while paused goes to /; still paused: True
+original | pace_after_limits | spacing [0.5, 0.5], after a limit [1.0, 1.0]; wait after a limit that follows a good minute: 30s
+candidate | pace_after_limits | spacing [0.5, 0.5], after a limit [1.0, 1.0]; wait after a limit that follows a good minute: 36s
+original | footers | {'half': ['@half_way Night mode Sign out', '@half_way Night mode Sign out'], 'empty': ['@listener_empty Night mode Sign out', '@listener_empty Night mode Sign out']} signed out: By Navan Night mode Sign in demo: Demo account Night mode Exit demo
+candidate | footers | {'half': ['@half_way Night mode Sign out', '@half_way Night mode Sign out'], 'empty': ['@listener_empty Night mode Sign out', '@listener_empty Night mode Sign out']} signed out: By Navan Night mode Sign in demo: Demo account Night mode Exit demo
+original | theme_queries | {'view=review&scan=1': ['/?scan=1&view=review', '/demo?scan=1&view=review'], '': ['/', '/demo'], 'page=2&filter=a': ['/?filter=a&page=2', '/demo?filter=a&page=2']}
+candidate | theme_queries | {'view=review&scan=1': ['/?view=review&scan=1', '/demo?view=review&scan=1'], '': ['/', '/demo'], 'page=2&filter=a': ['/?page=2&filter=a', '/demo?page=2&filter=a']}
+
+# round-2/probes/failures.py
+original | sync goes to / | new play noticed: True | again at once: /?notice=busy | unknown request: /?notice=failed
+original | library does not load: ['Apple Music: Connect (disabled)', 'Last.fm: Connect (enabled)']
+candidate | sync goes to / | new play noticed: True | again at once: /?notice=busy | unknown request: /?notice=failed
+candidate | library does not load: ['Apple Music: Connect (disabled)', 'Last.fm: Connect (enabled)']
+
+# spec-3/probes/measure.py, cadence_after_a_limit three more times
+original | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 61s after the limit; then problem '', next in 10s
+candidate | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 30s after the limit; then problem '', next in 10s
+original | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 61s after the limit; then problem '', next in 10s
+candidate | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 30s after the limit; then problem '', next in 10s
+original | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 61s after the limit; then problem '', next in 10s
+candidate | cadence_after_a_limit | next check in 10s; limited: 'Apple Music is rate limiting requests. Needle will retry automatically.', next in 30s, page ' 12:55 PM · Checks about every 10 seconds Sync now Pause syn'; next request 30s after the limit; then problem '', next in 10s
